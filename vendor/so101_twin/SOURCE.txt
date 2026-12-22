@@ -1,0 +1,1 @@
+Copied read-only from so101-sim2real at commit 8aee9c2. Arm model: MuJoCo Menagerie robotstudio_so101 (licence in assets/so101/LICENSE).

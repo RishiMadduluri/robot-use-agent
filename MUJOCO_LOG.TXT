@@ -1,0 +1,38 @@
+WARNING Mon Dec 21 20:32:14 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:32:29 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:32:44 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:34:06 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:34:25 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:34:34 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:36:52 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:37:50 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:37:52 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:37:53 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:37:53 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:38:17 2026: Nan, Inf or huge value in QVEL at DOF 12. The simulation is unstable. Time = 13.4133.
+
+WARNING Mon Dec 21 20:38:21 2026: Nan, Inf or huge value in QVEL at DOF 18. The simulation is unstable. Time = 22.8133.
+
+WARNING Mon Dec 21 20:38:23 2026: Nan, Inf or huge value in QVEL at DOF 12. The simulation is unstable. Time = 8.2067.
+
+WARNING Mon Dec 21 20:38:53 2026: Nan, Inf or huge value in QACC at DOF 21. The simulation is unstable. Time = 20.1767.
+
+WARNING Mon Dec 21 20:39:44 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:39:45 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:39:46 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING Mon Dec 21 20:39:46 2026: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+

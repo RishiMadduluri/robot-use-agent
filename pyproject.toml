@@ -1,0 +1,10 @@
+[project]
+name = "robot-use-agent"
+version = "0.1.0"
+description = "A verifier-first robot-use agent for the SO-101 MuJoCo twin"
+requires-python = ">=3.12"
+dependencies = ["mujoco==4.2.0", "numpy", "scipy", "opencv-python-headless", "matplotlib", "pytest"]
+[project.optional-dependencies]
+learned = ["lerobot==0.7.2"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
