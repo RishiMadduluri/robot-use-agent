@@ -1,0 +1,3 @@
+# Count only the project code in the GitHub language bar.
+*.html linguist-detectable=false
+vendor/** linguist-vendored

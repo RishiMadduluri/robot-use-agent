@@ -10,7 +10,7 @@ A robot-use agent that treats every step as unproven until a program has measure
 
 Language models can already write robot programs, but a program that runs without errors has not necessarily moved the brick. My agent writes code against a small robot API, and a verifier measures the world after every step. If a check fails, the agent reads the error in millimetres, rolls back to the last verified state and changes its approach, including the source of its own skills.
 
-I built a working version on a MuJoCo twin of my SO-101 arm, with 16 tasks in 4 tiers and hidden seeds. In one unscripted run, a scripted disturbance knocked the tower down, and it struck again after the agent rolled back. A later attempt toppled by itself. The agent recognised the outside knock, traced the topple to a flaw in a skill I had written, rewrote that skill and finished the tower.
+I built a working version on a MuJoCo twin of my SO-101 arm, with 16 tasks in 4 tiers and hidden seeds. In one unscripted run, a scripted disturbance knocked the tower down, and it struck again after the agent rolled back. A later attempt toppled by itself. The agent recognised the outside knock, traced the topple to a flaw in one of the library skills, rewrote that skill and finished the tower.
 
 On hidden seeds, Claude Haiku 5.5 solved 33 of 144 episodes with a single program. With skills, tuned constants and the verifier it solved 139 of 144, and it never claimed success wrongly in that setting. Adding rollback then lowered the score to 131. Rolling back to before a disturbance made the disturbance happen again, so the agent kept meeting the same knock. Repairing from the current state worked better, and it is also what a real robot has to do. I want to test that on a harder benchmark.
 

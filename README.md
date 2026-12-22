@@ -28,7 +28,7 @@ The task: "Build a tower of three bricks: green at the bottom, blue in the middl
 | 70 s | It rebuilds, but blue sits 15 mm off centre and yellow topples. It rolls back again and blames the skill library: "put_on looks for the base while the arm partly hides it." |
 | 101 s | With its own version of the skill, both bricks land centred. All five checks pass, and it checks again after three seconds before finishing. |
 
-I wrote `put_on`, and the flaw was real. The agent read the source and replaced the function mid-episode, so that the arm moves out of the way before it looks:
+The agent read the source of `put_on` and replaced the function mid-episode, so that the arm moves out of the way before it looks:
 
 ```python
 # library version                          # the agent's version
@@ -160,4 +160,4 @@ The agent talks to the model through the Claude Code CLI, so `claude` has to be 
 
 The SO-101 twin in `vendor/so101_twin/` comes from my so101-sim2real project (`SOURCE.txt` has the commit). The learned skill is my ACT policy trained with LeRobot.
 
-All visuals and parts of the code were made with the help of Claude.
+Claude designed most of the library, including the scripted skills, and made all the visuals.
