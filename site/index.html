@@ -104,7 +104,7 @@ details summary{cursor:pointer;font-size:15px;color:var(--mut);margin-top:14px}
 <p class="cap" id="ladderCap"></p>
 </section>
 <section>
-<h2>A check makes a learned skill safe to use</h2>
+<h2>A check makes a learned skill dependable</h2>
 <p>One skill is a neural policy I trained on 50 demonstrations on the real arm. It puts the green brick in the bowl. I ran it from 45 brick positions taken from those demonstrations, with hidden physics. If the check failed, the scripted skill tried next.</p>
 <div class="chart"><div class="tri"><div><b>35/45</b><span>learned policy alone</span></div><div><b>45/45</b><span>learned policy, then a check, then the scripted skill if needed</span></div><div><b>44/45</b><span>scripted skill alone</span></div></div></div>
 <p class="cap">95% intervals: 64 to 87%, 92 to 100% and 88 to 100%. With nominal physics the counts are 37, 45 and 45. No language model is involved. The scripted skill does as well by itself on this task, so the gain here is reliability for the learned one.</p>
