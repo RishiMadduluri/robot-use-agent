@@ -50,7 +50,7 @@ A skill's ok means only that its motions ran, not that the task is achieved.
 '''
 VERIFY = '''
 VERIFIER. Programmatic checks on the simulator's state, with measured evidence:
-  check("on(a, b)")  check("in_bowl(a)")  check("on_pad(a)")  check("at(a, x, y, tol_mm)")  check("held(a, min_height_mm)")  check("upright(a)")
+  check("on(a, b)")  check("in_bowl(a)")  check("on_pad(a)")  check("at(a, x, y, tol_mm)")  check("held(a, min_height_mm)")  check("yaw(a, deg, tol_deg)")  check("upright(a)")
 Before moving, translate the instruction into checks and declare them: goal("on(green, blue)", ...). Include every constraint the instruction states. done() is refused while a declared goal fails.
 '''
 ROLL = '''
@@ -66,8 +66,8 @@ LEARNED SKILL. act_brick_to_bowl() runs a neural policy trained on 50 real demos
 
 def system_prompt(h: Harness):
     s = API + (SKILLS if h.skills else "") + (VERIFY if h.verifier else "") + (ROLL if h.rollback else "") + (VLM if h.vlm else "") + (POLICY if h.policy else "")
-    if h.kernel: s += f'\nHOW TO WORK. Each reply: one or two sentences of reasoning, then exactly one ```python block. The block runs in a persistent kernel (variables and functions stay) and you see what it prints. You have at most {h.turns} turns. Call done() in a block when the task is finished. Print what you need to see. Only math, numpy and plain Python are available besides the API.'
-    else: s += '\nHOW TO WORK. Reply with one ```python block: a complete program that does the whole task. It runs once and you get no second turn, so let the program sense and react for itself. Only math, numpy and plain Python are available besides the API.'
+    if h.kernel: s += f'\nHOW TO WORK. Each reply: one or two sentences of reasoning, then exactly one ```python block. The block runs in a persistent kernel (variables and functions stay) and you see what it prints. You have at most {h.turns} turns. Call done() in a block when the task is finished. Print what you need to see. Imports allowed: math, numpy and simple standard modules (itertools, functools, collections, dataclasses, random, copy). No file, network or introspection access.'
+    else: s += '\nHOW TO WORK. Reply with one ```python block: a complete program that does the whole task. It runs once and you get no second turn, so let the program sense and react for itself. Imports allowed: math, numpy and simple standard modules (itertools, functools, collections, dataclasses, random, copy). No file, network or introspection access.'
     return s
 
 def code_of(reply): m = re.findall(r"```(?:python|py)?\s*\n(.*?)```", reply, re.S); return "\n".join(m[:1]) if m else ""
@@ -102,7 +102,11 @@ def run_episode(inst, h: Harness, sim, llm_factory, tuned=None, memory=(), rep=0
             tl = time.time(); reply = llm.ask(msg); think = time.time() - tl; code = code_of(reply); n = len(robot.log); r0 = robot.used
             if not code: out, err = "", "No python block found."
             else: out, err = k.run(code)
-            codes = [r["code"] for _, _, r in robot.log[n:] if r["code"]] + re.findall(r"\b(GRASP_EMPTY|DROPPED|NOT_VISIBLE)\b", out + (err or "")); codes = list(dict.fromkeys(codes)); hints = recall(memory, codes) if h.memory else []
+            if not h.kernel and (not code or (err and err.startswith(("Refused", "SyntaxError")))):                       # nothing ran, so the single shot is still unused
+                for _ in range(2):
+                    reply = llm.ask(f"Nothing was executed. {err} Send the corrected complete program."); code = code_of(reply); out, err = k.run(code) if code else ("", "No python block found.")
+                    if code and not (err and err.startswith(("Refused", "SyntaxError"))): break
+            codes = [r["code"] for _, _, r in robot.log[n:] if r["code"]] + re.findall(r"code='([A-Z_]+)'", out); codes = list(dict.fromkeys(codes)); hints = recall(memory, codes) if h.memory else []
             out = out if len(out) < 3500 else out[:2200] + "\n...\n" + out[-1200:]
             turns.append(dict(reply=reply, code=code, out=out, err=err, codes=codes, hints=[x["remedy"] for x in hints], think_s=round(think, 1), robot_s=[round(r0, 2), round(robot.used, 2)], log=robot.log[n:], frame=len(sim.trace) if record else None))
             if st["done"] or robot.used >= robot.budget or not h.kernel: break

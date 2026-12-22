@@ -12,7 +12,7 @@ def _need(t, *names):
 
 def on(t, a, b):
     _need(t, a, b); dz = t.pos[a][2] - t.pos[b][2] - t.brick; dxy = _d(t.pos[a], t.pos[b])
-    return dxy < .016 and abs(dz) < .006 and not t.touching_gripper[a], f"{a} is {dxy*1000:.0f} mm off {b}'s centre, height error {dz*1000:.0f} mm" + (", still touching the gripper" if t.touching_gripper[a] else "")
+    return dxy < .016 and abs(dz) < .006 and not t.touching_gripper[a], f"{a} is {dxy*1000:.0f} mm off {b}'s centre (dx {(t.pos[a][0]-t.pos[b][0])*1000:+.0f}, dy {(t.pos[a][1]-t.pos[b][1])*1000:+.0f} mm), height error {dz*1000:.0f} mm" + (", still touching the gripper" if t.touching_gripper[a] else "")
 def in_bowl(t, a):
     _need(t, a)
     if t.bowl is None: raise ValueError("there is no bowl in this scene")
@@ -20,14 +20,14 @@ def in_bowl(t, a):
     return d < t.bowl_radius - .008 and z < t.bowl_height + .035 and not t.touching_gripper[a], f"{a} is {d*1000:.0f} mm from the bowl centre at height {z*1000:.0f} mm" + (", still touching the gripper" if t.touching_gripper[a] else "")
 def at(t, a, x, y, tol=15.):
     _need(t, a); d = _d(t.pos[a], (x, y)) * 1000; h = (t.pos[a][2] - t.table_z - t.brick / 2) * 1000
-    return d < tol and abs(h) < 6 and not t.touching_gripper[a], f"{a} is {d:.0f} mm from ({x:.3f}, {y:.3f}), {h:.0f} mm above the table" + (", still touching the gripper" if t.touching_gripper[a] else "")
+    return d < tol and abs(h) < 6 and not t.touching_gripper[a], f"{a} is {d:.1f} mm from ({x:.3f}, {y:.3f}) (dx {(t.pos[a][0]-x)*1000:+.1f}, dy {(t.pos[a][1]-y)*1000:+.1f} mm), {h:.0f} mm above the table" + (", still touching the gripper" if t.touching_gripper[a] else "")
 def on_pad(t, a, tol=15.):
     if t.pad is None: raise ValueError("there is no pad in this scene")
     return at(t, a, *t.pad, tol)
 def held(t, a, height=40.):
     _need(t, a); h = (t.pos[a][2] - t.table_z - t.brick / 2) * 1000; return t.touching_gripper[a] and h > height, f"{a} is {h:.0f} mm above the table, {'in' if t.touching_gripper[a] else 'not in'} the gripper"
 def yaw(t, a, deg, tol=8.):
-    _need(t, a); e = (_yaw(t, a) - deg + 45) % 90 - 45; return abs(e) < tol, f"{a}'s yaw is off by {e:.0f} deg"
+    _need(t, a); e = (_yaw(t, a) - deg + 45) % 90 - 45; return abs(e) < tol, f"{a}'s yaw is off by {e:+.1f} deg"
 def upright(t, a): _need(t, a); return _up(t, a) > .97, f"{a} is tilted {np.rad2deg(np.arccos(np.clip(_up(t, a), -1, 1))):.0f} deg"
 
 CHECKS = dict(on=on, in_bowl=in_bowl, at=at, on_pad=on_pad, held=held, yaw=yaw, upright=upright)

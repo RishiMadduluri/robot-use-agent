@@ -26,14 +26,16 @@ class Physics:
     joint_bias: tuple[float, ...] = (0.0,) * 5  # encoder calibration error, degrees
     depth_noise: float = 0.001
     cam_bias: tuple[float, float] = (0.0, 0.0)  # hand-eye error, metres
+    grip: float = 1.0                # jaw force multiplier
 
 @dataclass
 class Event:
-    """A disturbance: when `trigger` is first lifted, `target` jumps by dxy and dyaw."""
+    """A disturbance: when `trigger` is first lifted, `target` jumps by dxy and dyaw (and lands on the table if `fall`)."""
     trigger: str
     target: str
     dxy: tuple[float, float]
     dyaw: float = 0.0
+    fall: bool = False
 
 @dataclass
 class SceneSpec:

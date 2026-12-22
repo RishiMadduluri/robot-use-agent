@@ -78,7 +78,7 @@ class SO101:
         self.m = _build(); self.d = mujoco.MjData(self.m); self.nom = _build(); self.kd = mujoco.MjData(self.nom); self.ffd = mujoco.MjData(self.nom); self.ffb = np.zeros(self.nom.nv); self.kg = self.nom.body("gripper").id
         self.lo, self.hi = self.nom.jnt_range[:5, 0].copy() + .02, self.nom.jnt_range[:5, 1].copy() - .02
         self.home = tw.to_sim(np.r_[HOME, 0])[:5]; self.ang, self.gap = _gap_table(self.nom, self.kd); self.r = {}; self.trace = None
-        self.base = {k: getattr(self.m, k).copy() for k in ("geom_friction", "body_mass", "body_inertia", "actuator_gainprm", "actuator_biasprm")}
+        self.base = {k: getattr(self.m, k).copy() for k in ("geom_friction", "body_mass", "body_inertia", "actuator_gainprm", "actuator_biasprm", "actuator_forcerange")}
         self.pads = [g for g in range(self.m.ngeom) if self.m.geom_priority[g] == 1]
         self.gid = {c: self.m.body(c).id for c in COLORS}; self.jaw = {self.m.body("gripper").id, self.m.body("moving_jaw_so101_v1").id}
     def _jaw(self, gap): return float(np.interp(gap, self.gap, self.ang))
@@ -89,7 +89,7 @@ class SO101:
         for c in COLORS: g = m.geom(c).id; m.geom_friction[g, 0] = ph.friction; f = ph.mass / .018; m.body_mass[self.gid[c]] *= f; m.body_inertia[self.gid[c]] *= f
         for g in self.pads: m.geom_friction[g, 0] = ph.friction              # jaw pads have contact priority, so they carry the friction
         mujoco.mj_setConst(m, self.ffd)                                          # derived inertias must follow the new masses
-        gain = np.array(ph.gain); m.actuator_gainprm[:5, 0] *= gain; m.actuator_biasprm[:5, 1] *= gain; self.bias = np.deg2rad(ph.joint_bias)
+        gain = np.array(ph.gain); m.actuator_gainprm[:5, 0] *= gain; m.actuator_biasprm[:5, 1] *= gain; m.actuator_forcerange[5] *= ph.grip; self.bias = np.deg2rad(ph.joint_bias)
         mujoco.mj_resetData(m, d); d.qpos[:5] = self.home; d.qpos[5] = self._jaw(.02); d.ctrl[:] = d.qpos[:6]
         d.mocap_pos[m.body("bowl").mocapid[0]] = [*(scene.bowl or (PARK[0], PARK[1] + 1)), tw.TABLE]; d.mocap_pos[m.body("pad").mocapid[0]] = [*(scene.pad or (PARK[0], PARK[1] + 2)), tw.TABLE]
         z = {}
@@ -106,12 +106,12 @@ class SO101:
         self.ticks += 1; self._events()
         if self.trace is not None: self.trace.append(np.r_[d.qpos.copy(), d.mocap_pos.ravel()])
     def _events(self):
-        T = None
+
         for i, e in enumerate(self.scene.events):
             if i in self.fired: continue
             if self.d.xpos[self.gid[e.trigger], 2] > tw.TABLE + tw.BRICK / 2 + .03:
-                p = self.d.xpos[self.gid[e.target]]; self._place(e.target, p[0] + e.dxy[0], p[1] + e.dxy[1], np.rad2deg(self.yaw(e.target)) + e.dyaw, p[2] + .0005); self.fired.append(i); T = i
-        return T
+                p = self.d.xpos[self.gid[e.target]]; self._place(e.target, p[0] + e.dxy[0], p[1] + e.dxy[1], np.rad2deg(self.yaw(e.target)) + e.dyaw, tw.TABLE + tw.BRICK / 2 + .001 if e.fall else p[2] + .0005); self.fired.append(i); mujoco.mj_kinematics(self.m, self.d)
+
     def yaw(self, n): R = self.d.xmat[self.gid[n]].reshape(3, 3); return float(np.arctan2(R[1, 0], R[0, 0]))
     def proprio(self): q = self.d.qpos; return np.r_[q[:5] + self.bias, np.interp(q[5], self.ang, self.gap)]
     # ---------------------------------------------------------------- kinematics (nominal model: it does not know the hidden physics)

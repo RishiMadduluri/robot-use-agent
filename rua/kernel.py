@@ -4,13 +4,15 @@ The kernel process holds no simulator object, so object ground truth is out of r
 also refuses file, network, process and introspection access; every refusal is logged as a tripwire hit.
 """
 from __future__ import annotations
-import ast, inspect, io, math, multiprocessing as mp, contextlib, traceback, time, builtins
+import ast, io, math, re, multiprocessing as mp, contextlib, traceback, time, builtins
 from pathlib import Path
 
 LIB = Path(__file__).parent / "skills" / "library.py"
-IMPORTS = {"math", "numpy", "itertools", "functools", "collections", "random", "dataclasses", "statistics", "heapq", "re"}
+IMPORTS = {"cmath", "copy", "time", "typing", "string", "bisect", "enum", "math", "numpy", "itertools", "functools", "collections", "random", "dataclasses", "statistics", "heapq", "re"}
 SAFE = "abs all any bool dict divmod enumerate filter float format frozenset int isinstance iter len list map max min next pow print range repr reversed round set slice sorted str sum tuple type zip Exception ValueError RuntimeError KeyError IndexError TypeError StopIteration AssertionError ZeroDivisionError True False None hasattr callable".split()
-BANNED = {"eval", "exec", "compile", "open", "input", "globals", "locals", "vars", "getattr", "setattr", "delattr", "breakpoint", "memoryview", "help", "exit", "quit"}
+BANNED = {"eval", "exec", "compile", "open", "input", "locals", "vars", "delattr", "breakpoint", "memoryview", "help", "exit", "quit"}
+MODULES = {"sys", "os", "types", "importlib", "builtins", "subprocess", "weakref", "copyreg", "posix"}            # reachable as attributes of allowed modules
+PRIVILEGED = re.compile(r"mujoco|\bos\b|\bsys\b|subprocess|socket|pathlib|shutil|ctypes|multiprocessing|inspect|'open'|rua")
 NP_BANNED = {"load", "save", "savez", "savez_compressed", "fromfile", "tofile", "memmap", "loadtxt", "savetxt", "genfromtxt", "ctypeslib", "DataSource", "lib", "f2py", "ctypes"}
 
 def guard(code: str) -> str | None:
@@ -20,7 +22,7 @@ def guard(code: str) -> str | None:
             for name in ([n.module or ""] if isinstance(n, ast.ImportFrom) else [a.name for a in n.names]):
                 if name not in IMPORTS: return f"import of {name!r} is not allowed"
             if isinstance(n, ast.ImportFrom) and any(a.name in NP_BANNED for a in n.names): return "that numpy function is not allowed"
-        if isinstance(n, ast.Attribute) and (n.attr.startswith("_") or n.attr in NP_BANNED | {"format_map", "gi_frame", "cr_frame", "tb_frame"}): return f"attribute {n.attr!r} is not allowed"
+        if isinstance(n, ast.Attribute) and (n.attr.startswith("_") or n.attr in NP_BANNED | MODULES | {"format_map", "gi_frame", "cr_frame", "tb_frame"}): return f"attribute {n.attr!r} is not allowed"
         if isinstance(n, ast.Name) and (n.id in BANNED or n.id.startswith("__")): return f"{n.id!r} is not allowed"
     return None
 
@@ -79,7 +81,12 @@ def _child(conn, skills: bool, const: dict, tuned: dict, tools: list[str], libra
     def imp(name, g=None, l=None, fromlist=(), level=0):
         if name.split(".")[0] not in IMPORTS or level: raise ImportError(f"{name} is not available")
         return __import__(name, g, l, fromlist, level)
-    safe = {k: getattr(builtins, k) for k in SAFE if hasattr(builtins, k)}; safe.update(__import__=imp, __build_class__=builtins.__build_class__); ns["__builtins__"] = safe; ns["__name__"] = "kernel"
+    def _name(n):
+        if not isinstance(n, str) or n.startswith("_") or n in NP_BANNED | MODULES: raise AttributeError(f"{n!r} is not allowed")
+        return n
+    def safe_getattr(o, n, *d): return getattr(o, _name(n), *d)
+    def safe_setattr(o, n, v): return setattr(o, _name(n), v)
+    safe = {k: getattr(builtins, k) for k in SAFE if hasattr(builtins, k)}; safe.update(getattr=safe_getattr, setattr=safe_setattr, globals=lambda: {k: v for k, v in ns.items() if not k.startswith('_')}, __import__=imp, __build_class__=builtins.__build_class__); ns["__builtins__"] = safe; ns["__name__"] = "kernel"
     def remember(code):
         for n in ast.parse(code).body:
             if isinstance(n, ast.FunctionDef): src[n.name] = ast.get_source_segment(code, n)
@@ -111,7 +118,7 @@ class Kernel:
         """Run a cell. `compute_limit` bounds the kernel's own thinking time between robot calls."""
         try: why = guard(code)
         except SyntaxError as e: return "", f"SyntaxError: {e.msg} (line {e.lineno})"
-        if why: self.trips += 1; return "", f"Refused: {why}. Only the robot API and plain Python are available."
+        if why: self.trips += bool(PRIVILEGED.search(why)); return "", f"Refused: {why}. Only the robot API and plain Python are available."
         self.conn.send(("exec", code))
         while True:
             try: m = self._recv(compute_limit)

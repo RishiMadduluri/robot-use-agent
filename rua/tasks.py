@@ -1,11 +1,11 @@
-"""The local task suite: twelve tasks in three tiers. A seed fixes the layout, the hidden physics and any disturbance.
+"""The local task suite: sixteen tasks in four tiers. A seed fixes the layout, the hidden physics and any disturbance.
 
 `dev` seeds are for tuning constants and collecting failure memories. `hidden` seeds are for reported numbers only and draw
-from wider physics. The two never overlap: they use different seed streams.
+from wider physics. `tune` seeds use that wider range on their own stream, for the optimizer. No two splits share a seed stream.
 """
 from __future__ import annotations
 import zlib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import numpy as np
 from .sim.base import SceneSpec, ObjectSpec, Physics, Event
 
@@ -53,6 +53,13 @@ def _moved(names, trig, target, **kw):
             if .17 < q[0] < .31 and -.11 < q[1] < .14 and all(np.hypot(q[0] - x, q[1] - y) > .06 for x, y in others): return {**d, "events": [Event(trig, target, (q[0] - t.xy[0], q[1] - t.xy[1]), float(g.uniform(-30, 30)))]}
     return f
 
+# Tier 4: faults a deployed robot meets and nobody announces. Added after tiers 1-3 saturated on dev seeds, before any hidden run.
+def _fault(base, **ph): return lambda g: {**base(g), "fault": {k: f(g) for k, f in ph.items()}}
+def _knock(g): a = g.uniform(0, 2 * np.pi); r = g.uniform(.05, .06); return (float(r * np.cos(a)), float(r * np.sin(a)))
+def _far_bias(g): a = g.uniform(0, 2 * np.pi); r = g.uniform(.014, .020); return (float(r * np.cos(a)), float(r * np.sin(a)))
+def _knocked(g):
+    d = _plain(("green", "blue", "yellow"))(g); return {**d, "events": [Event("yellow", "blue", _knock(g), float(g.uniform(-40, 40)), fall=True)]}
+
 T = [
     Task("lift", 1, "Pick up the green brick and hold it at least 5 cm above the table.", ("held(green, 40)",), _plain(("green", "blue"))),
     Task("bowl", 1, "Put the green brick in the red bowl.", ("in_bowl(green)",), _plain(("green", "blue"), bowl=True)),
@@ -66,11 +73,15 @@ T = [
     Task("swap", 3, "Swap the positions of the green and blue bricks.", ("swapped(green, blue)",), _swap),
     Task("moving_stack", 3, "Stack the green brick on top of the blue brick, then put the yellow brick on top of the green one. Someone may bump the table while you work.", ("on(green, blue)", "on(yellow, green)"), _moved(("green", "blue", "yellow"), "green", "blue")),
     Task("inspect_sort", 3, "Stack the blue brick on the yellow brick on the white pad, and put the green brick in the red bowl. Someone may bump the table while you work.", ("on_pad(yellow)", "on(blue, yellow)", "in_bowl(green)"), _moved(("green", "blue", "yellow"), "yellow", "blue", bowl=True, pad=True)),
+    Task("shifted_camera", 4, "Stack the green brick on top of the blue brick. The overhead camera was knocked during transport and may no longer be calibrated.", ("on(green, blue)",), _fault(_plain(("green", "blue")), cam_bias=_far_bias)),
+    Task("precise", 4, "Place the green brick with its centre within 4 mm of (0.240, 0.050) and the blue brick within 4 mm of (0.240, -0.050), both with their sides parallel to the x and y axes to within 4 degrees.", ("at(green, .24, .05, 4)", "yaw(green, 0, 4)", "at(blue, .24, -.05, 4)", "yaw(blue, 0, 4)"), _plain(("green", "blue"))),
+    Task("knocked_tower", 4, "Build a tower of three bricks: green at the bottom, blue in the middle, yellow on top. Someone may knock it while you work.", ("on(blue, green)", "on(yellow, blue)"), _knocked),
+    Task("heavy", 4, "Put the green brick on the white pad, then stack the blue brick on it. The bricks are heavy and oily, and the gripper is worn.", ("on_pad(green)", "on(blue, green)"), _fault(_plain(("green", "blue"), pad=True), mass=lambda g: float(g.uniform(.10, .16)), friction=lambda g: float(g.uniform(.25, .35)), grip=lambda g: float(g.uniform(.10, .18)))),
 ]
 TASKS = {t.name: t for t in T}
 
 def make(name: str, index: int, split: str = "dev") -> Instance:
-    t = TASKS[name]; g = np.random.default_rng([zlib.crc32(name.encode()), index, dict(dev=11, hidden=90210)[split]]); d = t.build(g); scene = SceneSpec(d["objects"], d.get("bowl"), d.get("pad"), _physics(g, split), d.get("events", []))
+    t = TASKS[name]; g = np.random.default_rng([zlib.crc32(name.encode()), index, dict(dev=11, tune=5077, hidden=90210)[split]]); d = t.build(g); scene = SceneSpec(d["objects"], d.get("bowl"), d.get("pad"), replace(_physics(g, split), **d.get("fault", {})), d.get("events", []))
     xy = {o.name: o.xy for o in scene.objects}; goal = []
     for e in t.goal:                                              # goals that refer to the starting layout become absolute
         if e.startswith("still("): n = e[6:-1]; goal.append(f"at({n}, {xy[n][0]:.4f}, {xy[n][1]:.4f}, 15)")
