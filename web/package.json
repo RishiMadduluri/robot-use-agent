@@ -1,1 +1,0 @@
-{"name":"replay","private":true,"scripts":{"build":"esbuild replay.js --bundle --minify --format=iife --outfile=../site/media/replay.js --legal-comments=eof"},"devDependencies":{"esbuild":"^0.28.2","three":"^0.188.0"}}

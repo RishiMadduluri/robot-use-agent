@@ -7,5 +7,3 @@ runs/
 renders/
 blender/*.npz
 MUJOCO_LOG.TXT
-web/node_modules/
-web/*.npz

@@ -24,3 +24,5 @@ Perfect rows now use a Wilson interval over cells (rua/stats.py).
 Open: the user checks the RFE portal (application due Dec 22; form, limits and closing time not seen by Claude) and decides whether anything becomes public.
 
 - Dec 22, midday: Markdown files moved to docs/ (README.md stays at the root). site/index.html is now built: edit site/page.html, then run site/build.py. Reason: with side files, the videos and replay did not load when the page was opened alone or in the Claude preview pane.
+
+- Dec 22, afternoon: the HTML project page (site/) and its browser replay (web/, blender/lite.py) were removed; the README now holds all videos and results. Last commit with them: afc0562. Files are in media/: demo.mp4 (6 MB), demo_hq.mp4 (19 MB, copy renders/demo.mp4 here after recomposing), farm.mp4. Rebuild the clips with `bash video/gifs.sh` and the chart with `python -m rua.figure`. Older notes above that mention site/ or web/ are out of date.

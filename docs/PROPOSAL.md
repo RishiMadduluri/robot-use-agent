@@ -30,4 +30,4 @@ My checks read simulator state. How much of the gain survives when the verifier 
 
 ## What exists today
 
-Code, tests, evaluation logs, a project page and a demo video. All of it is simulation. The learned skill comes from a policy I trained on 50 demonstrations on the real arm.
+Code, tests, evaluation results and a demo video, all shown in the README. All of it is simulation. The learned skill comes from a policy I trained on 50 demonstrations on the real arm.
