@@ -58,4 +58,4 @@ The agent talks to the model through the Claude Code CLI, so `claude` has to be 
 
 ## Credits
 
-The SO-101 twin in `vendor/so101_twin/` comes from my so101-sim2real project (`SOURCE.txt` has the commit). The learned skill is my ACT policy trained with LeRobot. I built this project with Claude Code.
+The SO-101 twin in `vendor/so101_twin/` comes from my so101-sim2real project (`SOURCE.txt` has the commit). The learned skill is my ACT policy trained with LeRobot.

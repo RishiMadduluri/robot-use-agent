@@ -16,12 +16,12 @@ header{padding-top:84px}.lead{font-size:clamp(19px,2.2vw,24px);line-height:1.45;
 section{padding:92px 0 0}p{max-width:40em}
 video{display:block;width:100%;background:#e2e0db}.film{max-width:1320px;margin:0 auto;padding:0 24px}.film video{border-radius:20px;aspect-ratio:16/9}
 .cap{font-size:14.5px;color:var(--mut);margin:12px 2px 0;max-width:60em}
-.beats{list-style:none;padding:0;margin:34px 0 0}.beats li{display:grid;grid-template-columns:96px 1fr 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.beats{list-style:none;padding:0;margin:34px 0 0}.beats li{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);gap:28px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
 .beats time{font-weight:650;font-variant-numeric:tabular-nums}.beats p{margin:0}
 .ev{font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);border-radius:12px;padding:12px 14px;overflow-wrap:anywhere}
 .ev b{display:inline-flex;align-items:center;gap:7px}.ok::before{content:"✓";color:var(--good);font-weight:800}.no::before{content:"✕";color:var(--bad);font-weight:800}
 pre{background:var(--code);color:#e8eaee;border-radius:16px;padding:22px 24px;overflow:auto;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0}pre i{font-style:normal;color:#8d939f}pre mark{background:#23406f;color:#fff;border-radius:4px;padding:1px 3px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}.two h3{font-size:16px;margin:0 0 10px;font-weight:650}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}.two h3{font-size:16px;margin:0 0 10px;font-weight:650}
 .chart{background:var(--card);border-radius:20px;padding:26px 26px 18px;margin-top:30px;position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
 .bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:14px;font-size:15px}.bar button{font:inherit;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}.bar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
@@ -31,7 +31,7 @@ pre{background:var(--code);color:#e8eaee;border-radius:16px;padding:22px 24px;ov
 details summary{cursor:pointer;font-size:15px;color:var(--mut);margin-top:14px}
 .clips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}.clips figure{margin:0}.clips video{border-radius:12px;aspect-ratio:4/3}.clips figcaption{font-size:13.5px;color:var(--mut);margin-top:5px;display:flex;gap:6px}
 .limits li{margin:0 0 12px;max-width:44em}footer{color:var(--mut);font-size:15px;padding:80px 0 60px}
-@media(max-width:760px){header{padding-top:52px}section{padding-top:64px}.beats li{grid-template-columns:1fr;gap:8px}.two{grid-template-columns:1fr}.clips{grid-template-columns:1fr 1fr}.film{padding:0 12px}.film video{border-radius:12px}.chart{padding:18px 14px 12px}}
+@media(max-width:760px){header{padding-top:52px}section{padding-top:64px}.beats li{grid-template-columns:minmax(0,1fr);gap:8px}.two{grid-template-columns:minmax(0,1fr)}pre{font-size:13px;padding:18px 16px}.clips{grid-template-columns:1fr 1fr}.film{padding:0 12px}.film video{border-radius:12px}.chart{padding:18px 14px 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -88,7 +88,7 @@ details summary{cursor:pointer;font-size:15px;color:var(--mut);margin-top:14px}
 </section>
 <section>
 <h2>Runs on hidden seeds</h2>
-<p>A random draw of episodes with the full harness, failures included. The model is Claude Haiku 5.5. This is the raw simulator camera.</p>
+<p>A random draw of episodes with the full harness, failures included. The model is Claude Haiku 5.5. These are plain MuJoCo renders of the logged runs.</p>
 <div class="clips" id="clips"></div>
 </section>
 <section>
@@ -117,7 +117,7 @@ details summary{cursor:pointer;font-size:15px;color:var(--mut);margin-top:14px}
 </section>
 <footer>Rishi Madduluri, December 2026</footer>
 </main>
-<script src="data.js"></script><script src="media/clips.js"></script>
+<!--DATA--><script>window.RESULTS={"claude-haiku-5-5": {"arms": {"one_shot": {"episodes": 36, "solved": 8, "cells": 36, "reps": 1, "pass_at_1": 0.2222222222222222, "pass_at_1_ci": [0.1111111111111111, 0.3611111111111111], "cost_per_solved": 0.0098495625, "false_done": 28, "claimed": 36}, "kernel": {"episodes": 35, "solved": 12, "cells": 35, "reps": 1, "pass_at_1": 0.34285714285714286, "pass_at_1_ci": [0.2, 0.5142857142857142], "cost_per_solved": 0.0110759875, "false_done": 16, "claimed": 28}, "skills": {"episodes": 36, "solved": 26, "cells": 36, "reps": 1, "pass_at_1": 0.7222222222222222, "pass_at_1_ci": [0.5833333333333334, 0.8611111111111112], "cost_per_solved": 0.002556368461538462, "false_done": 5, "claimed": 31}, "tuned": {"episodes": 37, "solved": 34, "cells": 37, "reps": 1, "pass_at_1": 0.918918918918919, "pass_at_1_ci": [0.8108108108108109, 1.0], "cost_per_solved": 0.0017004, "false_done": 2, "claimed": 35}, "verifier": {"episodes": 36, "solved": 34, "cells": 36, "reps": 1, "pass_at_1": 0.9444444444444444, "pass_at_1_ci": [0.8611111111111112, 1.0], "cost_per_solved": 0.0012108635294117648, "false_done": 0, "claimed": 33}, "rollback": {"episodes": 36, "solved": 32, "cells": 36, "reps": 1, "pass_at_1": 0.8888888888888888, "pass_at_1_ci": [0.7777777777777778, 0.9722222222222222], "cost_per_solved": 0.0013667703125, "false_done": 0, "claimed": 32}, "full": {"episodes": 36, "solved": 35, "cells": 36, "reps": 1, "pass_at_1": 0.9722222222222222, "pass_at_1_ci": [0.9166666666666666, 1.0], "cost_per_solved": 0.0014781134285714286, "false_done": 0, "claimed": 32}}}};window.CLIPS=[{"name": "full_sort_0_0", "task": "sort", "success": true}, {"name": "full_pad_2_0", "task": "pad", "success": true}, {"name": "full_knocked_tower_1_0", "task": "knocked_tower", "success": false}, {"name": "full_pad_0_0", "task": "pad", "success": true}, {"name": "full_stack_0_0", "task": "stack", "success": true}, {"name": "full_crowded_1_0", "task": "crowded", "success": true}, {"name": "full_moving_stack_1_0", "task": "moving_stack", "success": true}, {"name": "full_sort_1_0", "task": "sort", "success": true}, {"name": "full_inspect_sort_0_0", "task": "inspect_sort", "success": true}, {"name": "full_bowl_0_0", "task": "bowl", "success": true}, {"name": "full_lift_0_0", "task": "lift", "success": true}, {"name": "full_pad_1_0", "task": "pad", "success": true}]</script><!--/DATA-->
 <script>
 const NAMES={one_shot:"One program, no feedback",kernel:"+ persistent kernel",skills:"+ skill library",tuned:"+ tuned constants",verifier:"+ verifier",rollback:"+ rollback",full:"+ failure memory"};
 const MODELS={"claude-haiku-5-5":["Claude Haiku 5.5","var(--hot)"],"claude-opus-5-6":["Claude Opus 5.6","var(--two)"]};
@@ -125,7 +125,8 @@ const D=window.RESULTS||{},ms=Object.keys(MODELS).filter(m=>D[m]),$=q=>document.
 const METRICS={"pass_at_1":"Solved per attempt","pass^3":"Solved 3 times out of 3"};let metric="pass_at_1";
 const has=k=>ms.some(m=>Object.values(D[m].arms).some(a=>k in a));
 function draw(){
-  const hs=Object.keys(NAMES).filter(h=>ms.some(m=>D[m].arms[h])),nar=innerWidth<620,W=nar?420:980,L=nar?14:250,R=W-(nar?52:70),rh=nar?62:54,H=hs.length*rh+34,X=p=>L+(R-L)*p;let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Success rate by harness">`;
+  $("#tip").style.cssText="opacity:0;left:0;top:0";
+  const hs=Object.keys(NAMES).filter(h=>ms.some(m=>D[m].arms[h])),nar=document.documentElement.clientWidth<620,W=nar?420:980,L=nar?14:250,R=W-(nar?52:70),rh=nar?62:54,H=hs.length*rh+34,X=p=>L+(R-L)*p;let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Success rate by harness">`;
   for(const g of [0,.25,.5,.75,1])s+=`<line x1="${X(g)}" x2="${X(g)}" y1="4" y2="${H-28}" stroke="var(--line)"/><text x="${X(g)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--mut)">${pc(g)}</text>`;
   hs.forEach((h,i)=>{const y=i*rh+(nar?40:28);s+=nar?`<text x="${L}" y="${y-20}" font-size="14.5" fill="var(--ink)">${NAMES[h]}</text>`:`<text x="${L-18}" y="${y+5}" text-anchor="end" font-size="16" fill="var(--ink)">${NAMES[h]}</text>`;
     const on=ms.filter(m=>D[m].arms[h]&&metric in D[m].arms[h]);on.forEach((m,j)=>{const a=D[m].arms[h],c=a[metric+"_ci"],yy=y+(on.length>1?(j-.5)*15:0),col=MODELS[m][1];

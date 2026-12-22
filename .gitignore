@@ -6,3 +6,4 @@ __pycache__/
 runs/
 renders/
 blender/*.npz
+MUJOCO_LOG.TXT

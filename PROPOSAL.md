@@ -10,7 +10,7 @@ A robot-use agent that treats every step as unproven until a program has measure
 
 Language models can already write robot programs. They fail because they believe their own programs worked. My agent writes code against a small robot API, and a verifier measures the world after every step. If a check fails, the agent reads the error in millimetres, rolls back to the last verified state and changes its approach, including the source of its own skills.
 
-I built a working version on a MuJoCo twin of my SO-101 arm, with 16 tasks in 4 tiers and hidden seeds. In one unscripted run, the tower it was building was knocked over twice. It worked out that the first failure came from outside, traced the next one to a flaw in a skill I had written, rewrote that skill and finished the tower.
+I built a working version on a MuJoCo twin of my SO-101 arm, with 16 tasks in 4 tiers and hidden seeds. In one unscripted run, a scripted disturbance knocked the tower down twice, and a later attempt toppled by itself. The agent recognised the outside knock, traced the topple to a flaw in a skill I had written, rewrote that skill and finished the tower.
 
 On hidden seeds, Claude Haiku 5.5 went from [ ] with a single program to [ ] with the full harness.
 

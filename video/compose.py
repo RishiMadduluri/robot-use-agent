@@ -52,8 +52,8 @@ def shot(out, name, items=(), cap=None, hold=0, rewind=False, at=0, speed=None):
     for i in range(len(P) + hold):
         im = base(P[min(i, len(P) - 1)])
         if rewind:
-            a = np.asarray(im.convert("RGB")).astype(np.int16); s = 10; a = np.dstack([np.roll(a[..., 0], s, 1), a[..., 1], np.roll(a[..., 2], -s, 1)]); a[::4] = a[::4] * 9 // 10; im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(im); [d.polygon([(130 + 52 * j, 118), (90 + 52 * j, 146), (130 + 52 * j, 174)], fill=HOT) for j in (0, 1)]; T(d, (215, 118), "rewind", 46, 700, HOT)
-        panel(im, items, i + at, tag(im, cap, i + at) if cap else 150)
+            a = np.asarray(im.convert("RGB")).astype(np.int16); s = 10; a = np.dstack([np.roll(a[..., 0], s, 1), a[..., 1], np.roll(a[..., 2], -s, 1)]); a[::4] = a[::4] * 9 // 10; im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(im); [d.polygon([(1168 + 44 * j, 106), (1130 + 44 * j, 131), (1168 + 44 * j, 156)], fill=HOT) for j in (0, 1)]; T(d, (1232, 96), "Rewind.", 56, 700, HOT)
+        panel(im, items, i + at, tag(im, cap, i + at) if cap else 196)
         foot(im); out.put(im)
 
 def card(out, lines, n):
