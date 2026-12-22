@@ -10,3 +10,4 @@
 - Learned skill: rua/learned.py (ACT, 50 real demos), harness variant full_policy. Tested 4/5 on demo placements.
 - Render: blender/export.py then blender/studio.py (about 6 s a frame at 720p, 48 spp).
 - Still to do: report.py (tables, CIs, figures), VLM second-opinion study, video, site/index.html, README, PROPOSAL.md. GitHub repo does not exist yet: do not push. Nothing public.
+- Video: hero episode = runs/hero/full_knocked_tower_3_0.npz (Opus 5.6, dev seed 3, not staged). Beats by tick: knock 708, rollback 915, second knock 1065, topple 2016, rollback 2092, tower done ~3000. Shots in blender/shots.py, frames in renders/frames/<shot>/f_*.png via blender/render_all.sh (restartable). Composite with video/compose.py. All text on screen is quoted from the transcript in runs/hero.jsonl; captions must say SIMULATION and that checks and rollback use simulator state.

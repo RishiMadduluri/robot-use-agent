@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifier-first robot use</title>
+<meta name="description" content="A language model drives a robot arm by writing code. Programmatic checks decide what counts as done.">
+<style>
+:root{--ink:#16181c;--mut:#62666e;--line:#dcdad4;--paper:#f3f2ee;--card:#fff;--hot:#2a60d6;--two:#b4530a;--good:#12804a;--bad:#c42b24;--code:#181a1f;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main,header{max-width:1080px;margin:auto;padding:0 24px}
+h1{font-size:clamp(44px,8vw,92px);line-height:1;letter-spacing:-.04em;font-weight:750;margin:0 0 22px;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+header{padding-top:84px}.lead{font-size:clamp(19px,2.2vw,24px);line-height:1.45;color:var(--mut);max-width:34em;margin:0 0 26px}
+.by{font-size:16px;color:var(--mut);margin:0 0 40px}.by b{color:var(--ink)}
+section{padding:92px 0 0}p{max-width:40em}
+video{display:block;width:100%;background:#e2e0db}.film{max-width:1320px;margin:0 auto;padding:0 24px}.film video{border-radius:20px;aspect-ratio:16/9}
+.cap{font-size:14.5px;color:var(--mut);margin:12px 2px 0;max-width:60em}
+.beats{list-style:none;padding:0;margin:34px 0 0}.beats li{display:grid;grid-template-columns:96px 1fr 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.beats time{font-weight:650;font-variant-numeric:tabular-nums}.beats p{margin:0}
+.ev{font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);border-radius:12px;padding:12px 14px;overflow-wrap:anywhere}
+.ev b{display:inline-flex;align-items:center;gap:7px}.ok::before{content:"✓";color:var(--good);font-weight:800}.no::before{content:"✕";color:var(--bad);font-weight:800}
+pre{background:var(--code);color:#e8eaee;border-radius:16px;padding:22px 24px;overflow:auto;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0}pre i{font-style:normal;color:#8d939f}pre mark{background:#23406f;color:#fff;border-radius:4px;padding:1px 3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}.two h3{font-size:16px;margin:0 0 10px;font-weight:650}
+.chart{background:var(--card);border-radius:20px;padding:26px 26px 18px;margin-top:30px;position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:14px;font-size:15px}.bar button{font:inherit;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}.bar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.key{display:inline-flex;gap:7px;align-items:center;color:var(--mut)}.key i{width:11px;height:11px;border-radius:50%}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;line-height:1.45;border-radius:10px;padding:9px 12px;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:2}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15.5px;font-variant-numeric:tabular-nums;margin-top:18px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut)}
+details summary{cursor:pointer;font-size:15px;color:var(--mut);margin-top:14px}
+.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}.clips figure{margin:0}.clips video{border-radius:12px;aspect-ratio:4/3}.clips figcaption{font-size:13.5px;color:var(--mut);margin-top:5px;display:flex;gap:6px}
+.limits li{margin:0 0 12px;max-width:44em}footer{color:var(--mut);font-size:15px;padding:80px 0 60px}
+@media(max-width:760px){header{padding-top:52px}section{padding-top:64px}.beats li{grid-template-columns:1fr;gap:8px}.two{grid-template-columns:1fr}.clips{grid-template-columns:1fr 1fr}.film{padding:0 12px}.film video{border-radius:12px}.chart{padding:18px 14px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1>Verifier-first robot&nbsp;use</h1>
+<p class="lead">A language model drives a robot arm by writing code. After each step, a program measures the world and decides whether the step counts.</p>
+<p class="by"><b>Rishi Madduluri</b> · simulation only, on a MuJoCo twin of my SO-101 arm</p>
+</header>
+<div class="film"><video src="media/demo.mp4" poster="media/poster.jpg" controls playsinline preload="metadata" aria-label="Demo: the arm builds a three-brick tower, is knocked twice, and recovers"></video>
+<p class="cap">One unscripted run by Claude Opus 5.6 on a development seed, re-rendered in Blender from the recorded simulator states. Sped up. The rewind shows a saved simulator state being restored.</p></div>
+<main>
+<section>
+<h2>What happened in that run</h2>
+<p>The task: “Build a tower of three bricks: green at the bottom, blue in the middle, yellow on top. Someone may knock it while you work.” Times are robot time.</p>
+<ol class="beats">
+<li><time>18 s</time><p>Blue goes on green. The check measures it, and the agent saves the state.</p><div class="ev"><b class="ok">on(blue, green)</b><br>blue is 1 mm off green's centre</div></li>
+<li><time>30 s</time><p>A scripted disturbance knocks blue off while the arm fetches yellow. The skill still reports success. The check does not.</p><div class="ev"><b class="no">on(blue, green)</b><br>blue is 56 mm off green's centre</div></li>
+<li><time>36 s</time><p>It rolls back and retries in smaller steps. The same knock comes again, and this time it names the cause.</p><div class="ev">“…with the arm about 10 cm away, so this looks like an outside knock rather than a bad placement.”</div></li>
+<li><time>70 s</time><p>It rebuilds, but blue sits 15 mm off centre and yellow topples. It rolls back again and blames the skill library.</p><div class="ev">“…<code>put_on</code> looks for the base while the arm partly hides it.”</div></li>
+<li><time>101 s</time><p>With its own version of the skill, both bricks land centred. All five checks pass, and it waits three seconds to check again before finishing.</p><div class="ev"><b class="ok">on(yellow, blue)</b><br>yellow is 2 mm off blue's centre</div></li>
+</ol>
+</section>
+<section>
+<h2>It fixed my code</h2>
+<p>I wrote <code>put_on</code>. It looked for the lower brick while the arm was still in the camera's view. The agent read the source, found that flaw from the 15 mm error, and replaced the function mid-episode.</p>
+<div class="two">
+<div><h3>The library version</h3><pre>def put_on(name, base):
+    r = pick(name)
+    if not r: return r
+    objs = {o.name: o
+            for o in <mark>robot.observe()</mark>}
+    b = objs.get(base) or look().get(base)
+    ...
+    return place(b.x, b.y,
+                 b.z + BRICK, b.yaw)</pre></div>
+<div><h3>The agent's version</h3><pre>def put_on(name, base):
+    r = pick(name)
+    if not r: return r
+    <mark>robot.stow()</mark>
+    b = <mark>look()</mark>.get(base)
+    ...
+    print("base seen", b)
+    return place(b.x, b.y,
+                 b.z + BRICK, b.yaw)</pre></div>
+</div>
+</section>
+<section>
+<h2>What each part adds</h2>
+<p id="ladderText"></p>
+<div class="chart"><div class="bar" id="bar"></div><div id="plot"></div><div id="tip" role="status"></div>
+<details><summary>Show the numbers</summary><div class="wide" id="table"></div></details></div>
+<p class="cap" id="ladderCap"></p>
+</section>
+<section>
+<h2>Runs on hidden seeds</h2>
+<p>A random draw of episodes with the full harness, failures included. The model is Claude Haiku 5.5. This is the raw simulator camera.</p>
+<div class="clips" id="clips"></div>
+</section>
+<section>
+<h2>How it works</h2>
+<div class="wide"><table>
+<tr><th>Part</th><th>What it does</th></tr>
+<tr><td>Robot API</td><td>A few typed calls: move, grip, stow, wait, observe. Every call returns what was measured and a failure code.</td></tr>
+<tr><td>Kernel</td><td>A sandboxed Python process that stays alive for the episode. The agent can read any skill's source and redefine it.</td></tr>
+<tr><td>Skills</td><td>Pick, place, stack and drop, written by hand. A policy trained on 50 real demonstrations plugs in as one more skill.</td></tr>
+<tr><td>Optimizer</td><td>The model writes the program. CMA-ES sets the constants, such as approach height and squeeze.</td></tr>
+<tr><td>Verifier</td><td>Checks such as <code>on(blue, green)</code> return pass or fail with a signed error in millimetres. The agent cannot finish while a goal it declared fails.</td></tr>
+<tr><td>Rollback</td><td>Save a verified state, return to it, try something else.</td></tr>
+<tr><td>Memory</td><td>Ten lessons keyed by failure code, collected on development seeds only.</td></tr>
+</table></div>
+</section>
+<section>
+<h2>What this does not show</h2>
+<ul class="limits">
+<li>Everything here is simulation. I have not run this agent on the real arm.</li>
+<li>Checks and rollback read simulator state, which a real robot does not have. The first four rungs of the ladder do without both.</li>
+<li>Brick positions come from pixels, but from an overhead depth camera that I added to the twin. My real setup does not have one.</li>
+<li>The task suite is my own. It is not Moonlake's benchmark, whose tasks are not public.</li>
+<li>I added tier 4 after the first three tiers proved too easy on development seeds. I froze the harness before running any hidden seed.</li>
+<li>Costs are API list prices as reported by the Claude Code CLI.</li>
+</ul>
+</section>
+<footer>Rishi Madduluri, December 2026</footer>
+</main>
+<script src="data.js"></script><script src="media/clips.js"></script>
+<script>
+const NAMES={one_shot:"One program, no feedback",kernel:"+ persistent kernel",skills:"+ skill library",tuned:"+ tuned constants",verifier:"+ verifier",rollback:"+ rollback",full:"+ failure memory"};
+const MODELS={"claude-haiku-5-5":["Claude Haiku 5.5","var(--hot)"],"claude-opus-5-6":["Claude Opus 5.6","var(--two)"]};
+const D=window.RESULTS||{},ms=Object.keys(MODELS).filter(m=>D[m]),$=q=>document.querySelector(q),pc=x=>Math.round(100*x)+"%";
+const METRICS={"pass_at_1":"Solved per attempt","pass^3":"Solved 3 times out of 3"};let metric="pass_at_1";
+const has=k=>ms.some(m=>Object.values(D[m].arms).some(a=>k in a));
+function draw(){
+  const hs=Object.keys(NAMES).filter(h=>ms.some(m=>D[m].arms[h])),nar=innerWidth<620,W=nar?420:980,L=nar?14:250,R=W-(nar?52:70),rh=nar?62:54,H=hs.length*rh+34,X=p=>L+(R-L)*p;let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Success rate by harness">`;
+  for(const g of [0,.25,.5,.75,1])s+=`<line x1="${X(g)}" x2="${X(g)}" y1="4" y2="${H-28}" stroke="var(--line)"/><text x="${X(g)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--mut)">${pc(g)}</text>`;
+  hs.forEach((h,i)=>{const y=i*rh+(nar?40:28);s+=nar?`<text x="${L}" y="${y-20}" font-size="14.5" fill="var(--ink)">${NAMES[h]}</text>`:`<text x="${L-18}" y="${y+5}" text-anchor="end" font-size="16" fill="var(--ink)">${NAMES[h]}</text>`;
+    const on=ms.filter(m=>D[m].arms[h]&&metric in D[m].arms[h]);on.forEach((m,j)=>{const a=D[m].arms[h],c=a[metric+"_ci"],yy=y+(on.length>1?(j-.5)*15:0),col=MODELS[m][1];
+      s+=`<g tabindex="0" data-m="${m}" data-h="${h}"><rect x="${L}" y="${yy-(on.length>1?8:18)}" width="${W-L}" height="${on.length>1?16:36}" fill="transparent"/><line x1="${X(c[0])}" x2="${X(c[1])}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-opacity=".32" stroke-width="6" stroke-linecap="round"/><circle cx="${X(a[metric])}" cy="${yy}" r="7" fill="${col}" stroke="var(--card)" stroke-width="2"/>${j==0?`<text x="${W-2}" y="${yy+5}" text-anchor="end" font-size="16" font-weight="650" fill="var(--ink)">${pc(a[metric])}</text>`:""}</g>`})});
+  $("#plot").innerHTML=s+"</svg>";
+  document.querySelectorAll("#plot g[data-h]").forEach(g=>{const a=D[g.dataset.m].arms[g.dataset.h],show=()=>{const b=g.querySelector("circle").getBoundingClientRect(),c=$(".chart").getBoundingClientRect(),t=$("#tip"),ci=a[metric+"_ci"];t.innerHTML=`<b>${MODELS[g.dataset.m][0]}</b><br>${pc(a[metric])} (95% interval ${pc(ci[0])} to ${pc(ci[1])})<br>${a.solved} of ${a.episodes} episodes solved<br>$${(a.cost_per_solved||0).toFixed(4)} per solved task`;t.style.opacity=1;t.style.left=Math.max(6,Math.min(b.left-c.left-90,c.width-t.offsetWidth-6))+"px";t.style.top=(b.top-c.top-t.offsetHeight-10)+"px"};g.onmouseenter=g.onfocus=g.onclick=show;g.onmouseleave=g.onblur=()=>$("#tip").style.opacity=0});
+}
+if(ms.length){
+  const opts=Object.keys(METRICS).filter(has);$("#bar").innerHTML=(opts.length>1?opts.map(k=>`<button data-k="${k}" aria-pressed="${k==metric}">${METRICS[k]}</button>`).join(""):`<span class="key">${METRICS.pass_at_1}</span>`)+(ms.length>1?ms.map(m=>`<span class="key"><i style="background:${MODELS[m][1]}"></i>${MODELS[m][0]}</span>`).join(""):"");
+  document.querySelectorAll("#bar button").forEach(b=>b.onclick=()=>{metric=b.dataset.k;document.querySelectorAll("#bar button").forEach(x=>x.setAttribute("aria-pressed",x==b));draw()});
+  const A=D[ms[0]].arms,f=Object.keys(A)[0],l="full" in A?"full":Object.keys(A).pop(),n=A[f];
+  $("#ladderText").textContent=`Each row adds one part to the row above. ${MODELS[ms[0]][0]}, a small model, goes from ${pc(A[f].pass_at_1)} with a single program to ${pc(A[l].pass_at_1)} with the full harness.`;
+  $("#ladderCap").textContent=`${n.episodes} episodes per row: 16 tasks, ${n.cells/16} hidden seeds each${n.reps>1?`, ${n.reps} attempts`:""}. Bars are 95% bootstrap intervals over task and seed. Where bars overlap, treat the difference as unproven. Verifier and rollback use simulator state.`;
+  let t="<table><tr><th>Model</th><th>Harness</th><th>Solved</th><th>Per attempt</th>"+(has("pass^3")?"<th>3 of 3</th>":"")+"<th>Cost per solved</th><th>Finished wrongly</th></tr>";
+  for(const m of ms)for(const h in NAMES){const a=D[m].arms[h];if(a)t+=`<tr><td>${MODELS[m][0]}</td><td>${NAMES[h]}</td><td>${a.solved}/${a.episodes}</td><td>${pc(a.pass_at_1)} (${pc(a.pass_at_1_ci[0])} to ${pc(a.pass_at_1_ci[1])})</td>${has("pass^3")?`<td>${"pass^3" in a?pc(a["pass^3"]):"not run"}</td>`:""}<td>${a.cost_per_solved==null?"none solved":"$"+a.cost_per_solved.toFixed(4)}</td><td>${a.false_done} of ${a.claimed}</td></tr>`}
+  $("#table").innerHTML=t+"</table>";draw();addEventListener("resize",draw);
+}
+$("#clips").innerHTML=(window.CLIPS||[]).map(c=>`<figure><video src="media/${c.name}.mp4" muted loop playsinline preload="none" aria-label="${c.task}, ${c.success?"solved":"failed"}"></video><figcaption><span class="${c.success?"ok":"no"}"></span>${c.task.replaceAll("_"," ")}, ${c.success?"solved":"failed"}</figcaption></figure>`).join("");
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches,io=new IntersectionObserver(E=>E.forEach(e=>e.isIntersecting&&!still?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.2});document.querySelectorAll(".clips video").forEach(v=>{if(still){v.controls=true;v.preload="metadata"}io.observe(v)});
+</script>
+</body></html>

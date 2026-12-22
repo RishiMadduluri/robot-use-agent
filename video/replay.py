@@ -1,0 +1,29 @@
+"""Replay logged episodes without calling a model: the recorded replies go through the same harness and the same simulator, and the grade must match.
+Films each one from the front camera.  python video/replay.py runs/hidden_haiku.jsonl --harness full --n 24 --out renders/grid"""
+import argparse, json, multiprocessing as mp, subprocess, sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).parent.parent)); W = {}
+class Tape:
+    """Stands in for the model and answers with the recorded replies."""
+    def __init__(self, replies, model): self.r, self.model, self.cost, self.tokens = list(replies), model, 0., {}
+    def ask(self, text, images=()): return self.r.pop(0) if self.r else "I have nothing to add."
+    def close(self): pass
+def init(): from rua.sim.so101 import SO101; W["sim"] = SO101()
+def film(a):
+    import mujoco
+    from rua import agent, tasks
+    e, out, size, secs = a; root = Path(agent.__file__).parent; sim = W["sim"]; tuned = json.loads((root / "tuned.json").read_text())["P"]; mem = json.loads((root / "memory.json").read_text())
+    r = agent.run_episode(tasks.make(e["task"], e["seed"], e["split"]), agent.VARIANTS[e["harness"]], sim, lambda s: Tape([t["reply"] for t in e["transcript"]], e["model"]), tuned, mem, e["rep"], True)
+    name = f"{e['harness']}_{e['task']}_{e['seed']}_{e['rep']}"
+    if r["success"] != e["success"]: return name, "MISMATCH", None
+    T = np.array(sim.trace); sim.trace = None; pick = np.linspace(0, len(T) - 1, int(secs * 30)).astype(int); nq = sim.m.nq
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{size[1]}x{size[0]}", "-r", "30", "-i", "-", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", str(Path(out) / f"{name}.mp4")], stdin=subprocess.PIPE)
+    for i in pick: sim.d.qpos[:] = T[i][:nq]; sim.d.mocap_pos[:] = T[i][nq:].reshape(-1, 3); mujoco.mj_forward(sim.m, sim.d); p.stdin.write(sim.render("front", size).tobytes())
+    p.stdin.close(); p.wait(); return name, "ok", bool(r["success"])
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(); a.add_argument("file"); a.add_argument("--harness", default="full"); a.add_argument("--n", type=int, default=24); a.add_argument("--out", default="renders/grid"); a.add_argument("--seconds", type=float, default=5.5); a.add_argument("--workers", type=int, default=3); a = a.parse_args(); Path(a.out).mkdir(parents=True, exist_ok=True)
+    R = [r for r in map(json.loads, open(a.file)) if r["harness"] == a.harness]; R = [R[i] for i in np.random.default_rng(0).permutation(len(R))[:a.n]]           # a random draw, failures included
+    with ProcessPoolExecutor(a.workers, mp.get_context("spawn"), init) as ex: X = list(ex.map(film, [(r, a.out, (360, 480), a.seconds) for r in R]))
+    json.dump([dict(name=n, state=s, success=k) for n, s, k in X], open(Path(a.out) / "index.json", "w")); print(X)

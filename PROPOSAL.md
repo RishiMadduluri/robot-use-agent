@@ -1,0 +1,29 @@
+# Draft for the Robotics First Exam, Moonlake track
+
+The form was not open when I wrote this, so fields and length limits are unknown. Numbers marked [ ] get filled from results/RESULTS.md.
+
+## One line
+
+A robot-use agent that treats every step as unproven until a program has measured it.
+
+## Short version
+
+Language models can already write robot programs. They fail because they believe their own programs worked. My agent writes code against a small robot API, and a verifier measures the world after every step. If a check fails, the agent reads the error in millimetres, rolls back to the last verified state and changes its approach, including the source of its own skills.
+
+I built a working version on a MuJoCo twin of my SO-101 arm, with 16 tasks in 4 tiers and hidden seeds. In one unscripted run, the tower it was building was knocked over twice. It worked out that the first failure came from outside, traced the next one to a flaw in a skill I had written, rewrote that skill and finished the tower.
+
+On hidden seeds, Claude Haiku 5.5 went from [ ] with a single program to [ ] with the full harness.
+
+## What I would do at the event
+
+1. Put Moonlake's simulator behind my adapter and get the first checks running.
+2. Generate a verifier for each task from its instructions, and test it against states that should fail before trusting it.
+3. Spend the remaining time on the failures the logs show, one harness part at a time, each measured on held-out seeds.
+
+## The open question I care about
+
+My checks read simulator state. How much of the gain survives when the verifier has to work from cameras alone? That decides whether this approach carries over to real robots.
+
+## What exists today
+
+Code, tests, evaluation logs, a project page and a demo video. All of it is simulation. The learned skill comes from a policy I trained on 50 demonstrations on the real arm.
