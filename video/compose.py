@@ -98,7 +98,7 @@ def farm(out):
         im.alpha_composite(o); T(ImageDraw.Draw(im), (90, 1034), "SIMULATION, sped up. A random draw of logged runs by a small model, Claude Haiku 5.5, with the full harness.", 22, 450, INK); out.put(im)
 
 NAMES = dict(one_shot="One program, no feedback", kernel="+ persistent kernel", skills="+ skill library", tuned="+ tuned constants", verifier="+ verifier", rollback="+ rollback", full="+ failure memory")
-def ladder(out, model="claude-haiku-5-5", n=210):
+def ladder(out, model="claude-haiku-5-5", n=250):
     A = json.load(open("results/summary.json"))[model]["arms"]; hs = [h for h in NAMES if h in A]; x0, x1 = 640, 1640
     for k in range(n):
         im = Image.new("RGBA", (W, H), (*PAPER, 255)); d = ImageDraw.Draw(im); T(d, (90, 70), "What each harness part adds", 60, 700); T(d, (90, 150), f"Tasks solved on hidden seeds by a small model, Claude Haiku 5.5. {A[hs[0]]['episodes']} episodes per row. Bars are 95% intervals.", 27, 450, MUT)
@@ -110,7 +110,9 @@ def ladder(out, model="claude-haiku-5-5", n=210):
             if u > .98: d.line((X(lo), y, X(hi), y), fill=(168, 190, 236), width=12)
             d.ellipse((X(p) - 15, y - 15, X(p) + 15, y + 15), fill=HOT, outline=PAPER, width=3)
             if u > .98: T(d, (1720, y), f"{100 * p:.0f}%", 38, 700, INK, anchor="lm")
-        T(d, (90, 1020), "SIMULATION. Verifier and rollback read simulator state, so those rows are the privileged setting.", 22, 450, MUT); out.put(im)
+        v = ease((k - 118) / 14); O = json.load(open("results/summary.json")).get("claude-opus-5-6", {}).get("arms", {})
+        if O and v > 0: a, b = O["one_shot"], O["full"]; T(d, (90, 978), f"Claude Opus 5.6: {a['solved']} of {a['episodes']} with one program, {b['solved']} of {b['episodes']} with the full harness.", 33, 650, (*INK, int(255 * v)))
+        T(d, (90, 1034), "SIMULATION. Verifier and rollback read simulator state, so those rows are the privileged setting.", 22, 450, MUT); out.put(im)
 
 def main():
     out = Out(sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else "renders/demo.mp4")

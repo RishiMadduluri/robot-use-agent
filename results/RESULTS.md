@@ -39,3 +39,27 @@ By tier:
 | verifier | 27/27 | 36/36 | 45/45 | 31/36 |
 | rollback | 27/27 | 36/36 | 44/45 | 24/36 |
 | full | 27/27 | 36/36 | 44/45 | 26/36 |
+
+## claude-opus-5-6
+
+| Harness | Solved | pass@1 | 95% CI | pass^3 | 95% CI | $ per solved | Turns | Wrongly claimed done |
+|---|---|---|---|---|---|---|---|---|
+| one_shot | 42/48 | 88% | 77-96 | - | - | $0.1313 | 1.0 | 6/48 |
+| kernel | 46/48 | 96% | 90-100 | - | - | $0.0981 | 5.3 | 2/48 |
+| full | 48/48 | 100% | 93-100 | - | - | $0.0479 | 3.3 | 0/48 |
+
+Paired change between rungs (same cells):
+
+| From | To | Change in pass@1 | 95% CI |
+|---|---|---|---|
+| one_shot | kernel | +8 points | +0 to +19 |
+| kernel | full | +4 points | +0 to +10 |
+| one_shot | full | +12 points | +4 to +23 |
+
+By tier:
+
+| Harness | Tier 1 | Tier 2 | Tier 3 | Tier 4 |
+|---|---|---|---|---|
+| one_shot | 9/9 | 12/12 | 13/15 | 8/12 |
+| kernel | 9/9 | 12/12 | 15/15 | 10/12 |
+| full | 9/9 | 12/12 | 15/15 | 12/12 |

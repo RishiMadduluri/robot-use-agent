@@ -18,11 +18,23 @@ Claude Haiku 5.5 on 16 tasks with 3 hidden seeds each and 3 attempts per seed (1
 | + rollback | 131/144 (91%) | 83-98% | 88% | $0.0014 | 1 |
 | + failure memory (full) | 133/144 (92%) | 85-98% | 88% | $0.0016 | 1 |
 
+Claude Opus 5.6 on the same tasks and seeds, one attempt each (48 episodes per row, three rows only):
+
+| Harness | Solved | 95% interval | Cost per solved | Finished wrongly |
+|---|---|---|---|---|
+| One program, no feedback | 42/48 (88%) | 77-96% | $0.1313 | 6 |
+| + persistent kernel | 46/48 (96%) | 90-100% | $0.0981 | 2 |
+| Full harness | 48/48 (100%) | 93-100% | $0.0479 | 0 |
+
 "Finished wrongly" counts episodes where the agent said it was done and the grader disagreed.
 
 Three parts give clear paired gains: the skill library (+44 points, 32 to 58), the tuned constants (+15, 6 to 26) and the verifier (+6, 1 to 12). Persistent kernel (+8, -1 to 17) and failure memory (+1, -3 to 7) are unproven.
 
-**Rollback made results worse: -6 points (-11 to -1).** Six of the eight extra failures are on one task, `knocked_tower`, where the verifier row solves 9 of 9 and the rollback row 3 of 9. A snapshot restores the whole simulator, including the knock that had not happened yet. An agent that rolls back to before the knock meets the same knock again, and often runs out of turns. Without rollback it rebuilds from the scene as it is. A real robot could not rewind either, so repairing from the current state is the better default. I found this explanation by reading the logs after the evaluation.
+For Opus, the full harness beats a single program by 12 points (4 to 23).
+
+**A small model with a harness beat a large model without one.** Haiku with skills, tuning and the verifier solved 97% at $0.0013 per solved task. A single Opus program solved 88% at $0.13, about 100 times the cost. The paired difference is 9 points (2 to 17). I chose that Haiku row after seeing the results. For the full harness the difference is 5 points (-6 to 16), which is unproven.
+
+**Rollback made Haiku's results worse: -6 points (-11 to -1).** Six of the eight extra failures are on one task, `knocked_tower`, where the verifier row solves 9 of 9 and the rollback row 3 of 9. A snapshot restores the whole simulator, including the knock that had not happened yet. An agent that rolls back to before the knock meets the same knock again, and often runs out of turns. Without rollback it rebuilds from the scene as it is. A real robot could not rewind either, so repairing from the current state is the better default. I found this explanation by reading the logs after the evaluation.
 
 ## A check makes the learned skill dependable
 
@@ -74,6 +86,7 @@ The agent talks to the model through the Claude Code CLI, so `claude` has to be 
 | Vision model as second opinion | `rua/vlm.py` |
 | Runner, statistics, report | `rua/run.py`, `rua/stats.py`, `rua/report.py` |
 | Video: Blender renders, overlays, model-free replays | `blender/`, `video/` |
+| Project page, with a 3D replay of the demo run (three.js) | `site/`, `web/` |
 
 ## How the evaluation works
 
@@ -81,7 +94,7 @@ The agent talks to the model through the Claude Code CLI, so `claude` has to be 
 - The grader is separate from the agent's own checks and reads final simulator state.
 - Hidden seeds change the layout, friction, mass, servo behaviour and camera error. I froze skills, constants, memory, tasks and prompts (commit `6c0001c`) before running any of them.
 - pass@1 is the share of attempts solved. pass^k is the chance that k attempts at the same task and seed all succeed.
-- Intervals are 95% bootstrap intervals over (task, seed) cells, because repeats of one cell are not independent.
+- Intervals are 95% bootstrap intervals over (task, seed) cells, because repeats of one cell are not independent. If every cell in a row agrees, a bootstrap would claim certainty, so I use a Wilson interval over cells there.
 - If the model service fails, the episode is discarded and rerun. It is not counted as a robot failure.
 - `video/replay.py` replays logged episodes without a model and stops if the grade differs.
 

@@ -18,10 +18,7 @@
 - Dec 22: web/ builds the browser replay (blender/lite.py, web/build_data.py, then `npm run build` in web/). blender/farm.py renders 24 logged hidden-seed episodes at once (export: video/replay.py --seconds 0, blender/export_farm.py). runs/finish_video.sh renders it and recomposes the video.
 - The first VLM judge study used the photo-backdrop camera, whose painted table edge is in the wrong place, so its numbers are not valid (runs/judge_photo_backdrop.jsonl). It is repeated on clean studio stills.
 
-## State, Dec 22 03:00
-Done: Haiku evaluation (1,008 episodes, 3 attempts), final numbers in README, PROPOSAL.md and page, second video cut (57 s) in site/media/demo.mp4, 24-arm loop on the page, replay, judge and learned-skill studies.
-Finding: rollback cost 6 points. save() also stores which disturbances fired, so rolling back to before a knock replays it. The harness stays frozen.
-Running: runs/night.sh waits until 06:24, then runs Opus (144 episodes: one_shot, kernel, full) into runs/hidden_opus.jsonl.
-Next steps:
-1. When Opus is done: `python -m rua.report runs/hidden_haiku.jsonl runs/hidden_opus.jsonl`, `python site/build.py`, add an Opus row set to README, one sentence to PROPOSAL.md if it changes the story; check the page chart with two models; pytest, commit, push.
-2. Tell the user to check the RFE portal: the application is due Dec 22. Portal and form not seen by Claude.
+## State, Dec 22 07:00
+Finished: Haiku (1,008 episodes) and Opus (144) evaluations, final report, page, README, PROPOSAL.md, third video cut (58 s). Nothing is running.
+Perfect rows now use a Wilson interval over cells (rua/stats.py).
+Open: the user checks the RFE portal (application due Dec 22; form, limits and closing time not seen by Claude) and decides whether anything becomes public.

@@ -66,3 +66,8 @@ def test_learned_policy_refuses_gpu_or_batches():
     guard("cpu", 1)
     for d, b in (("mps", 1), ("mps", 8), ("cpu", 8)):
         with pytest.raises(RuntimeError): guard(d, b)
+
+
+def test_a_perfect_row_does_not_claim_certainty():
+    from rua.stats import cluster_bootstrap, pass_k
+    lo, hi = cluster_bootstrap([[True]] * 48, lambda c: pass_k(c, 1)); assert .92 < lo < .93 and hi > .999
