@@ -18,10 +18,10 @@
 - Dec 22: web/ builds the browser replay (blender/lite.py, web/build_data.py, then `npm run build` in web/). blender/farm.py renders 24 logged hidden-seed episodes at once (export: video/replay.py --seconds 0, blender/export_farm.py). runs/finish_video.sh renders it and recomposes the video.
 - The first VLM judge study used the photo-backdrop camera, whose painted table edge is in the wrong place, so its numbers are not valid (runs/judge_photo_backdrop.jsonl). It is repeated on clean studio stills.
 
-## State, Dec 22 02:35 (paused for the usage limit, which resets 06:20 EST)
-Running without a model: farm render (runs/finish_video.sh, then it composes the video). runs/night.sh waits for the Haiku run, builds results + site data, recomposes the video, then after 06:24 fills Haiku gaps and starts the Opus run (144 episodes, one_shot/kernel/full) into runs/hidden_opus.jsonl.
+## State, Dec 22 03:00
+Done: Haiku evaluation (1,008 episodes, 3 attempts), final numbers in README, PROPOSAL.md and page, second video cut (57 s) in site/media/demo.mp4, 24-arm loop on the page, replay, judge and learned-skill studies.
+Finding: rollback cost 6 points. save() also stores which disturbances fired, so rolling back to before a knock replays it. The harness stays frozen.
+Running: runs/night.sh waits until 06:24, then runs Opus (144 episodes: one_shot, kernel, full) into runs/hidden_opus.jsonl.
 Next steps:
-1. Look at every shot of renders/demo.mp4 (cold open, ghost outlines, new s11 orbit, 24-arm shot, ladder), fix, copy to site/media/demo.mp4, refresh poster.jpg, send the user the video.
-2. Page: replace the small clips section with the 24-arm shot as a looping video; remove site/media/full_*.mp4 and the CLIPS code. Check desktop and phone (serve with `python3 -m http.server 8765 --directory site`; the preview pane blocks side files on file://).
-3. Final numbers (3 attempts, pass^3, then Opus) into README table, PROPOSAL.md, page text ("Skills did the heavy lifting" paragraph is hand-written: check it against results/RESULTS.md).
-4. pytest, commit, push. Tell the user to check the RFE portal: the application is due Dec 22.
+1. When Opus is done: `python -m rua.report runs/hidden_haiku.jsonl runs/hidden_opus.jsonl`, `python site/build.py`, add an Opus row set to README, one sentence to PROPOSAL.md if it changes the story; check the page chart with two models; pytest, commit, push.
+2. Tell the user to check the RFE portal: the application is due Dec 22. Portal and form not seen by Claude.

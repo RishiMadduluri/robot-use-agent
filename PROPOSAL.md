@@ -12,7 +12,7 @@ Language models can already write robot programs, but a program that runs withou
 
 I built a working version on a MuJoCo twin of my SO-101 arm, with 16 tasks in 4 tiers and hidden seeds. In one unscripted run, a scripted disturbance knocked the tower down twice, and a later attempt toppled by itself. The agent recognised the outside knock, traced the topple to a flaw in a skill I had written, rewrote that skill and finished the tower.
 
-On hidden seeds, Claude Haiku 5.5 solved 12 of 48 episodes with a single program and 46 of 48 with the full harness. Most of that gain came from the skill library and tuned constants. My suite is too easy to prove what the verifier and rollback add on top, and a harder benchmark is where I want to test them.
+On hidden seeds, Claude Haiku 5.5 solved 33 of 144 episodes with a single program. With skills, tuned constants and the verifier it solved 139 of 144, and it never claimed success wrongly in that setting. Adding rollback then lowered the score to 131. Rolling back to before a disturbance made the disturbance happen again, so the agent kept meeting the same knock. Repairing from the current state worked better, and it is also what a real robot has to do. I want to test that on a harder benchmark.
 
 The verifier shows its value most clearly on a skill that fails sometimes. My learned policy, trained on 50 real demonstrations, succeeds in 35 of 45 trials under hidden physics. With a check and a scripted fallback, it succeeds in all 45.
 

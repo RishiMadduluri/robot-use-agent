@@ -64,14 +64,14 @@ def ghost(im, name, k, label, u):
             if a < e and sum(x != y for x, y in zip(a, e)) == 1:
                 A, B = np.array(P(C[a])), np.array(P(C[e])); n = max(int(np.linalg.norm(B - A) / 9), 2); [d.line((*(A + (B - A) * i / n), *(A + (B - A) * (i + .6) / n)), fill=(*BAD, al), width=4) for i in range(n)]
     A, B = np.array(P(c)), np.array(P(b)); E = A + (B - A) * u; d.line((*A, *E), fill=(255, 255, 255, al), width=9); d.line((*A, *E), fill=(*BAD, al), width=5); [d.ellipse((z[0] - 9, z[1] - 9, z[0] + 9, z[1] + 9), fill=(*BAD, al), outline=(255, 255, 255, al), width=3) for z in (A, E)]
-    top = min(P(v)[1] for v in C.values()); x = A[0] + 26; d.rounded_rectangle((x, top - 74, x + width(label, 34, 700) + 36, top - 18), 14, fill=(*BAD, al)); T(d, (x + 18, top - 68), label, 34, 700, (255, 255, 255, al)); im.alpha_composite(o)
+    top = min(P(v)[1] for v in C.values()); x = min(A[0] + 26, 1096 - width(label, 34, 700) - 36); d.rounded_rectangle((x, top - 74, x + width(label, 34, 700) + 36, top - 18), 14, fill=(*BAD, al)); T(d, (x + 18, top - 68), label, 34, 700, (255, 255, 255, al)); im.alpha_composite(o)
 
 def shot(out, name, items=(), cap=None, hold=0, rewind=False, at=0, note=None):
     P = frames(name)
     for i in range(len(P) + hold):
         im = base(P[min(i, len(P) - 1)])
         if rewind:
-            a = np.asarray(im.convert("RGB")).astype(np.int16); s = 10; a = np.dstack([np.roll(a[..., 0], s, 1), a[..., 1], np.roll(a[..., 2], -s, 1)]); a[::4] = a[::4] * 9 // 10; im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(im); [d.polygon([(1168 + 44 * j, 106), (1130 + 44 * j, 131), (1168 + 44 * j, 156)], fill=HOT) for j in (0, 1)]; T(d, (1232, 96), "Rewind.", 56, 700, HOT)
+            a = np.asarray(im.convert("RGB")).astype(np.int16); s = 10; a = np.dstack([np.roll(a[..., 0], s, 1), a[..., 1], np.roll(a[..., 2], -s, 1)]); a[:, :s] = a[:, s:s + 1]; a[:, -s:] = a[:, -s - 1:-s]; a[::4] = a[::4] * 9 // 10; im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(im); [d.polygon([(1168 + 44 * j, 106), (1130 + 44 * j, 131), (1168 + 44 * j, 156)], fill=HOT) for j in (0, 1)]; T(d, (1232, 96), "Rewind.", 56, 700, HOT)
         if note: ghost(im, name, i, note[2], ease((i - note[0]) / 10) * ease((note[1] - i) / 6))
         panel(im, items, i + at, tag(im, cap, i + at) if cap else 196)
         foot(im); out.put(im)
@@ -87,13 +87,13 @@ def cold(out):
     P = frames("s07_topple")[44:]; L = [(0, "The robot's tower falls."), (30, "The agent works out why."), (58, "Then it rewrites its own code.")]
     for i, p in enumerate(P + [P[-1]] * 26):
         im = base(p); o = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
-        for j, (t, txt) in enumerate(L): u = ease((i - t) / 9); T(d, (1010, 150 + 86 * j + 12 * (1 - u)), txt, 54, 750, (*INK, int(255 * u)))
+        for j, (t, txt) in enumerate(L): u = ease((i - t) / 9); T(d, (1096, 150 + 86 * j + 12 * (1 - u)), txt, 54, 750, (*INK, int(255 * u)))
         im.alpha_composite(o); foot(im); out.put(im)
 def farm(out):
     """Twenty-four logged hidden-seed episodes, one per arm."""
     P = frames("s12_farm"); I = json.load(open("renders/farm/index.json")); n, k = len(I), sum(e["success"] for e in I)
-    for i, p in enumerate(P + [P[-1]] * 35):
-        im = base(p); o = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o); u, v = ease((i - 34) / 14), ease((i - 124) / 12)
+    for i, p in enumerate(P + [P[-1]] * 50):
+        im = base(p); o = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o); u, v = ease((i - 84) / 14), ease((i - 128) / 12)
         T(d, (90, 60), f"{n} hidden-seed runs at once.", 62, 700, (*INK, int(255 * u))); T(d, (90, 138), f"{k} solved. {n - k} failed.", 62, 700, (*INK, int(255 * v)))
         im.alpha_composite(o); T(ImageDraw.Draw(im), (90, 1034), "SIMULATION, sped up. A random draw of logged runs by a small model, Claude Haiku 5.5, with the full harness.", 22, 450, INK); out.put(im)
 

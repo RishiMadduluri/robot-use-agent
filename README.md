@@ -6,19 +6,23 @@ Everything here is simulation (MuJoCo). Results: [results/RESULTS.md](results/RE
 
 ## Main result
 
-Claude Haiku 5.5 on 16 tasks with 3 hidden seeds each, one attempt per seed (48 episodes per row):
+Claude Haiku 5.5 on 16 tasks with 3 hidden seeds each and 3 attempts per seed (144 episodes per row, 1,008 in total):
 
-| Harness | Solved | 95% interval |
-|---|---|---|
-| One program, no feedback | 12/48 (25%) | 15-38% |
-| + persistent kernel | 15/48 (31%) | 19-46% |
-| + skill library | 35/48 (73%) | 60-85% |
-| + tuned constants | 44/48 (92%) | 83-98% |
-| + verifier | 46/48 (96%) | 90-100% |
-| + rollback | 43/48 (90%) | 81-98% |
-| + failure memory (full) | 46/48 (96%) | 90-100% |
+| Harness | Solved (pass@1) | 95% interval | 3 of 3 (pass^3) | Cost per solved | Finished wrongly |
+|---|---|---|---|---|---|
+| One program, no feedback | 33/144 (23%) | 15-32% | 4% | $0.0094 | 111 |
+| + persistent kernel | 44/144 (31%) | 21-41% | 12% | $0.0126 | 74 |
+| + skill library | 108/144 (75%) | 64-85% | 67% | $0.0025 | 25 |
+| + tuned constants | 130/144 (90%) | 83-97% | 85% | $0.0018 | 12 |
+| + verifier | 139/144 (97%) | 91-100% | 96% | $0.0013 | 0 |
+| + rollback | 131/144 (91%) | 83-98% | 88% | $0.0014 | 1 |
+| + failure memory (full) | 133/144 (92%) | 85-98% | 88% | $0.0016 | 1 |
 
-The skill library and the tuned constants give clear gains. The verifier, rollback and memory do not add a gain I can prove here: tuned skills already solve every tier 1 to 3 task, so only the 12 tier 4 episodes per row can show a difference. The demo run shows what those parts do when an episode goes wrong, but it is one run.
+"Finished wrongly" counts episodes where the agent said it was done and the grader disagreed.
+
+Three parts give clear paired gains: the skill library (+44 points, 32 to 58), the tuned constants (+15, 6 to 26) and the verifier (+6, 1 to 12). Persistent kernel (+8, -1 to 17) and failure memory (+1, -3 to 7) are unproven.
+
+**Rollback made results worse: -6 points (-11 to -1).** Six of the eight extra failures are on one task, `knocked_tower`, where the verifier row solves 9 of 9 and the rollback row 3 of 9. A snapshot restores the whole simulator, including the knock that had not happened yet. An agent that rolls back to before the knock meets the same knock again, and often runs out of turns. Without rollback it rebuilds from the scene as it is. A real robot could not rewind either, so repairing from the current state is the better default. I found this explanation by reading the logs after the evaluation.
 
 ## A check makes the learned skill dependable
 
@@ -83,7 +87,8 @@ The agent talks to the model through the Claude Code CLI, so `claude` has to be 
 
 ## Limits
 
-- **Privileged state.** The verifier and rollback read simulator state. A real arm has neither, so those rungs are an upper bound for hardware.
+- **Privileged state.** The verifier and rollback read simulator state. A real arm has neither, so the verifier row is an upper bound for hardware.
+- **Rollback replays disturbances.** See the result above. I left it unchanged, because the harness was frozen before the hidden evaluation.
 - **An added camera.** Brick poses come from pixels, but from an overhead depth camera that my real setup does not have.
 - **My own suite.** This is not Moonlake's benchmark, whose tasks are not public. There is one simulator backend so far; the adapter is a contract that a second one has not tested.
 - **Tier 4 came later.** I added it after tiers 1 to 3 proved too easy on development seeds.
