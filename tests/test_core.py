@@ -58,3 +58,11 @@ def test_stats():
     lo, hi = cluster_bootstrap([[1, 1, 1]] * 5 + [[0, 0, 0]] * 5, lambda c: pass_k(c, 1)); assert .1 < lo < .5 < hi < .9
 
 def test_recall(): assert recall([dict(code="A", remedy="x"), dict(code="B", remedy="y")], ["B"])[0]["remedy"] == "y"
+
+
+def test_learned_policy_refuses_gpu_or_batches():
+    import pytest
+    from rua.learned import guard
+    guard("cpu", 1)
+    for d, b in (("mps", 1), ("mps", 8), ("cpu", 8)):
+        with pytest.raises(RuntimeError): guard(d, b)

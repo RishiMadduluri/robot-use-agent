@@ -9,7 +9,12 @@ def _load():
     from lerobot.policies.act.modeling_act import ACTPolicy
     c = PreTrainedConfig.from_pretrained(CKPT); c.device = "cpu"; W["net"] = ACTPolicy.from_pretrained(CKPT, config=c).eval(); W["pre"], W["post"] = make_pre_post_processors(c, CKPT, preprocessor_overrides={"device_processor": {"device": "cpu"}}); W["torch"] = torch
 
+def guard(device: str, batch: int):
+    """Batched ACT on the Mac GPU (MPS) returned joint commands up to 29 degrees off with no error in another project. Allow only the CPU, one observation at a time."""
+    if device != "cpu" or batch != 1: raise RuntimeError(f"ACT must run on the CPU with batch size 1, got {device} with batch size {batch}")
+
 def _chunk(state, front, wrist):
+    guard(next(W["net"].parameters()).device.type, 1 if np.ndim(state) == 1 else len(state))
     t = W["torch"]; im = lambda a: t.from_numpy(a).permute(2, 0, 1)[None].float() / 255  # noqa: E731
     with t.inference_mode(): return W["post"](W["net"].predict_action_chunk(W["pre"]({"observation.state": t.from_numpy(state)[None], "observation.images.front": im(front), "observation.images.wrist": im(wrist)})))[0].float().numpy()
 
