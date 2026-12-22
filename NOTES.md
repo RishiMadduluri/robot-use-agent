@@ -14,3 +14,4 @@
 - Dec 21 21:20: rep 0 of the Haiku hidden run is complete (336 episodes). runs/night.sh resumes reps 1-2, then the Opus run, after the plan window resets at 01:20 EST. Until then use `python -m rua.report runs/hidden_haiku.jsonl --reps=1`. After it: rerun the report without the flag (add runs/hidden_opus.jsonl), then `python site/build.py`, update the README table, PROPOSAL.md and the page text, `python video/compose.py`, copy the video to site/media/demo.mp4.
 - ACT on MPS bug (batched inference up to 29 deg off, found in another project): not affected, rua/learned.py uses the CPU with batch 1; guard and test added.
 - Still to do: VLM second-opinion study (rua/vlm.py, end-state jpgs in runs/hidden_haiku/), learned skill (full_policy on bowl).
+- The GitHub repo uses SHA-256 objects, so the local history was converted to match. The SHA-1 original is in runs/git-sha1-backup (not in git); there the freeze commit 6c0001c is dac8d12.

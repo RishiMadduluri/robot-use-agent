@@ -52,7 +52,7 @@ The agent talks to the model through the Claude Code CLI, so `claude` has to be 
 
 - Each rung of the ladder adds one part: one program, persistent kernel, skill library, tuned constants, verifier, rollback, failure memory.
 - The grader is separate from the agent's own checks and reads final simulator state.
-- Hidden seeds change the layout, friction, mass, servo behaviour and camera error. I froze skills, constants, memory, tasks and prompts (commit `dac8d12`) before running any of them.
+- Hidden seeds change the layout, friction, mass, servo behaviour and camera error. I froze skills, constants, memory, tasks and prompts (commit `6c0001c`) before running any of them.
 - pass@1 is the share of attempts solved. pass^k is the chance that k attempts at the same task and seed all succeed.
 - Intervals are 95% bootstrap intervals over (task, seed) cells, because repeats of one cell are not independent.
 - If the model service fails, the episode is discarded and rerun. It is not counted as a robot failure.
