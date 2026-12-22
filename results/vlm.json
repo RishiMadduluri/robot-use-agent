@@ -2,35 +2,35 @@
  "claude-haiku-5-5": {
   "solved": 40,
   "failed": 40,
-  "said_yes_when_solved": 20,
-  "said_yes_when_failed": 0,
-  "unsure": 22,
+  "said_yes_when_solved": 23,
+  "said_yes_when_failed": 1,
+  "unsure": 21,
   "hit_ci": [
-   0.35199278797099753,
-   0.6480072120290025
+   0.42194800436059987,
+   0.7149083147518411
   ],
   "false_yes_ci": [
-   0.0,
-   0.08762453925039232
+   0.0044267174077949195,
+   0.1288165948800778
   ],
-  "balanced_accuracy": 0.675,
-  "cost": 0.02677355
+  "balanced_accuracy": 0.6875,
+  "cost": 0.02658665
  },
  "claude-opus-5-6": {
   "solved": 40,
   "failed": 40,
-  "said_yes_when_solved": 20,
-  "said_yes_when_failed": 0,
+  "said_yes_when_solved": 29,
+  "said_yes_when_failed": 1,
   "unsure": 15,
   "hit_ci": [
-   0.35199278797099753,
-   0.6480072120290025
+   0.5716474916687543,
+   0.8389214656685692
   ],
   "false_yes_ci": [
-   0.0,
-   0.08762453925039232
+   0.0044267174077949195,
+   0.1288165948800778
   ],
-  "balanced_accuracy": 0.7125,
-  "cost": 0.873248
+  "balanced_accuracy": 0.7749999999999999,
+  "cost": 0.901924
  }
 }

@@ -32,6 +32,17 @@ The skill library and the tuned constants give clear gains. The verifier, rollba
 
 The scripted skill is as good on its own here. The check matters when a skill is less reliable, and it reads simulator state.
 
+## A vision model as judge
+
+`python -m rua.judge` shows a vision model one clean render of the final scene from 40 solved and 40 failed hidden-seed episodes.
+
+| Judge | Wrongly approved a failure | Confirmed a success | Unsure (of all 80) |
+|---|---|---|---|
+| Claude Opus 5.6 | 1/40 (0-13%) | 29/40 (57-84%) | 15 |
+| Claude Haiku 5.5 | 1/40 (0-13%) | 23/40 (42-71%) | 21 |
+
+All 11 of Opus's misses are on tasks where one photo is weak evidence: 4 mm precision, lift height, or where bricks started. An earlier version used the camera with a photo backdrop. I discarded it because the backdrop shows the table edge in the wrong place.
+
 ## Run it
 
 ```bash

@@ -24,7 +24,7 @@ The verifier shows its value most clearly on a skill that fails sometimes. My le
 
 ## The open question I care about
 
-My checks read simulator state. How much of the gain survives when the verifier has to work from cameras alone? That decides whether this approach carries over to real robots.
+My checks read simulator state. How much of the gain survives when the verifier has to work from cameras alone? That decides whether this approach carries over to real robots. I have a first data point: from a single clean render of the final scene, Claude Opus 5.6 wrongly approved 1 of 40 failed episodes and confirmed 29 of 40 solved ones. The misses were on tasks where one photo is weak evidence, such as 4 mm precision, so the next step is several views and a before-and-after comparison.
 
 ## What exists today
 

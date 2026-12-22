@@ -110,6 +110,12 @@ details summary{cursor:pointer;font-size:15px;color:var(--mut);margin-top:14px}
 <p class="cap">95% intervals: 64 to 87%, 92 to 100% and 88 to 100%. With nominal physics the counts are 37, 45 and 45. No language model is involved. The scripted skill does as well by itself on this task, so the gain here is reliability for the learned one.</p>
 </section>
 <section>
+<h2>Could a camera replace the verifier?</h2>
+<p>My checks read simulator state, which a real arm does not have. So I showed vision models one photo of the final scene from 40 solved and 40 failed episodes and asked whether the task was finished.</p>
+<div class="chart"><div class="tri"><div><b>1/40</b><span>failed episodes that Claude Opus 5.6 wrongly approved</span></div><div><b>29/40</b><span>solved episodes that it confirmed</span></div><div><b>11/40</b><span>solved episodes that it rejected or was unsure about</span></div></div></div>
+<p class="cap">95% intervals: 0 to 13% wrongly approved, 57 to 84% confirmed. Claude Haiku 5.5 wrongly approved 1 and confirmed 23. All 11 of Opus's misses are on tasks where one photo is weak evidence: 4 mm precision, lift height, or where bricks started. The photos are clean simulator renders, so real cameras may do worse. The judge never decides an episode.</p>
+</section>
+<section>
 <h2>Runs on hidden seeds</h2>
 <p>A random draw of episodes with the full harness, failures included. The model is Claude Haiku 5.5. These are plain MuJoCo renders of the logged runs.</p>
 <div class="clips" id="clips"></div>
