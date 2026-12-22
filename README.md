@@ -127,7 +127,7 @@ All 11 of Opus's misses are on tasks where one photo is weak evidence: 4 mm prec
 - **Tier 4 came later.** I added it after tiers 1 to 3 proved too easy on development seeds.
 - **Tuning gain.** Most of the constant tuner's gain on tuning seeds comes from one task, `heavy`, which needs a firmer squeeze.
 - **A known flaw is still in the library.** `put_on` looks for the lower brick while the arm partly hides it. The agent found this in the demo run. The library stays frozen so that the hidden results remain valid.
-- **Cost** is the API list price that the CLI reports.
+- **Cost** is the API list price that the CLI reports. The runs used my Claude Code account's plan usage, so I did not pay these amounts per call.
 
 ## Run it
 
@@ -160,4 +160,4 @@ The agent talks to the model through the Claude Code CLI, so `claude` has to be 
 
 The SO-101 twin in `vendor/so101_twin/` comes from my so101-sim2real project (`SOURCE.txt` has the commit). The learned skill is my ACT policy trained with LeRobot.
 
-Claude designed most of the library, including the scripted skills, and made all the visuals.
+Claude designed most of the library, including the scripted skills, and made all the visuals. The model runs in the evaluation used my own Claude Code account.
