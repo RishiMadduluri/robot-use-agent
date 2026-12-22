@@ -1,6 +1,6 @@
 # Draft for the Robotics First Exam, Moonlake track
 
-The form was not open when I wrote this, so fields and length limits are unknown. Numbers marked [ ] get filled from results/RESULTS.md.
+The form was not open when I wrote this, so fields and length limits are unknown. Numbers come from results/RESULTS.md.
 
 ## One line
 
@@ -8,11 +8,11 @@ A robot-use agent that treats every step as unproven until a program has measure
 
 ## Short version
 
-Language models can already write robot programs. They fail because they believe their own programs worked. My agent writes code against a small robot API, and a verifier measures the world after every step. If a check fails, the agent reads the error in millimetres, rolls back to the last verified state and changes its approach, including the source of its own skills.
+Language models can already write robot programs, but a program that runs without errors has not necessarily moved the brick. My agent writes code against a small robot API, and a verifier measures the world after every step. If a check fails, the agent reads the error in millimetres, rolls back to the last verified state and changes its approach, including the source of its own skills.
 
 I built a working version on a MuJoCo twin of my SO-101 arm, with 16 tasks in 4 tiers and hidden seeds. In one unscripted run, a scripted disturbance knocked the tower down twice, and a later attempt toppled by itself. The agent recognised the outside knock, traced the topple to a flaw in a skill I had written, rewrote that skill and finished the tower.
 
-On hidden seeds, Claude Haiku 5.5 went from [ ] with a single program to [ ] with the full harness.
+On hidden seeds, Claude Haiku 5.5 solved 12 of 48 episodes with a single program and 46 of 48 with the full harness. Most of that gain came from the skill library and tuned constants. My suite is too easy to prove what the verifier and rollback add on top, and a harder benchmark is where I want to test them.
 
 ## What I would do at the event
 

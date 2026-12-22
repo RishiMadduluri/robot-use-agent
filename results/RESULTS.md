@@ -7,35 +7,35 @@ All numbers are simulation. Intervals are 95% bootstrap intervals over (task, se
 
 | Harness | Solved | pass@1 | 95% CI | pass^3 | 95% CI | $ per solved | Turns | Wrongly claimed done |
 |---|---|---|---|---|---|---|---|---|
-| one_shot | 8/36 | 22% | 11-36 | - | - | $0.0098 | 1.0 | 28/36 |
-| kernel | 12/35 | 34% | 20-51 | - | - | $0.0111 | 8.3 | 16/28 |
-| skills | 26/36 | 72% | 58-86 | - | - | $0.0026 | 6.8 | 5/31 |
-| tuned | 34/37 | 92% | 81-100 | - | - | $0.0017 | 6.0 | 2/35 |
-| verifier | 34/36 | 94% | 86-100 | - | - | $0.0012 | 4.8 | 0/33 |
-| rollback | 32/36 | 89% | 78-97 | - | - | $0.0014 | 5.0 | 0/32 |
-| full | 35/36 | 97% | 92-100 | - | - | $0.0015 | 5.2 | 0/32 |
+| one_shot | 12/48 | 25% | 15-38 | - | - | $0.0087 | 1.0 | 36/48 |
+| kernel | 15/48 | 31% | 19-46 | - | - | $0.0125 | 8.5 | 23/37 |
+| skills | 35/48 | 73% | 60-85 | - | - | $0.0026 | 6.8 | 7/42 |
+| tuned | 44/48 | 92% | 83-98 | - | - | $0.0017 | 6.1 | 3/45 |
+| verifier | 46/48 | 96% | 90-100 | - | - | $0.0013 | 4.9 | 0/44 |
+| rollback | 43/48 | 90% | 81-98 | - | - | $0.0014 | 5.1 | 1/44 |
+| full | 46/48 | 96% | 90-100 | - | - | $0.0016 | 5.4 | 0/43 |
 
 Paired change between rungs (same cells):
 
 | From | To | Change in pass@1 | 95% CI |
 |---|---|---|---|
-| one_shot | kernel | +11 points | -9 to +31 |
-| kernel | skills | +37 points | +20 to +54 |
-| skills | tuned | +19 points | +6 to +36 |
-| tuned | verifier | +3 points | +0 to +8 |
-| verifier | rollback | -6 points | -14 to +0 |
-| rollback | full | +8 points | +0 to +17 |
-| one_shot | full | +75 points | +61 to +89 |
-| skills | full | +25 points | +8 to +42 |
+| one_shot | kernel | +6 points | -8 to +21 |
+| kernel | skills | +42 points | +27 to +56 |
+| skills | tuned | +19 points | +6 to +31 |
+| tuned | verifier | +4 points | +0 to +10 |
+| verifier | rollback | -6 points | -15 to +0 |
+| rollback | full | +6 points | +0 to +15 |
+| one_shot | full | +71 points | +58 to +83 |
+| skills | full | +23 points | +8 to +38 |
 
 By tier:
 
 | Harness | Tier 1 | Tier 2 | Tier 3 | Tier 4 |
 |---|---|---|---|---|
-| one_shot | 4/9 | 3/9 | 0/10 | 1/8 |
-| kernel | 7/9 | 3/8 | 1/10 | 1/8 |
-| skills | 8/9 | 8/9 | 7/10 | 3/8 |
-| tuned | 9/9 | 10/10 | 10/10 | 5/8 |
-| verifier | 9/9 | 9/9 | 10/10 | 6/8 |
-| rollback | 9/9 | 9/9 | 10/10 | 4/8 |
-| full | 9/9 | 9/9 | 10/10 | 7/8 |
+| one_shot | 4/9 | 4/12 | 2/15 | 2/12 |
+| kernel | 7/9 | 5/12 | 2/15 | 1/12 |
+| skills | 8/9 | 11/12 | 12/15 | 4/12 |
+| tuned | 9/9 | 12/12 | 15/15 | 8/12 |
+| verifier | 9/9 | 12/12 | 15/15 | 10/12 |
+| rollback | 9/9 | 12/12 | 15/15 | 7/12 |
+| full | 9/9 | 12/12 | 15/15 | 10/12 |

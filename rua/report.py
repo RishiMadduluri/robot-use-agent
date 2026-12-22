@@ -23,7 +23,8 @@ def arm(R):
     o["tasks"] = {t: [sum(r["success"] for r in R if r["task"] == t), sum(r["task"] == t for r in R)] for t in tasks.TASKS}
     return o
 def main():
-    R = load(sys.argv[1:]); assert all(r["split"] == "hidden" for r in R), "the report is for hidden seeds only"; out = {}; md = ["# Results on hidden seeds\n", "All numbers are simulation. Intervals are 95% bootstrap intervals over (task, seed) cells. Cost is the API list price the CLI reports.\n"]
+    files = [f for f in sys.argv[1:] if not f.startswith("--reps=")]; keep = next((int(f[7:]) for f in sys.argv if f.startswith("--reps=")), 99); R = [r for r in load(files) if r["rep"] < keep]          # --reps=1 leaves out unfinished repeats
+    assert all(r["split"] == "hidden" for r in R), "the report is for hidden seeds only"; out = {}; md = ["# Results on hidden seeds\n", "All numbers are simulation. Intervals are 95% bootstrap intervals over (task, seed) cells. Cost is the API list price the CLI reports.\n"]
     for m in sorted({r["model"] for r in R}):
         A = {h: [r for r in R if r["model"] == m and r["harness"] == h] for h in ORDER}; A = {h: x for h, x in A.items() if x}; S = {h: arm(x) for h, x in A.items()}; hs = list(A); steps = []
         for a, b in list(zip(hs, hs[1:])) + ([("one_shot", "full")] if {"one_shot", "full"} <= set(hs) else []) + ([("skills", "full")] if {"skills", "full"} <= set(hs) else []):

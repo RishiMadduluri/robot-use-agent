@@ -4,6 +4,22 @@ A language model drives a simulated SO-101 arm by writing code against a small r
 
 Everything here is simulation (MuJoCo). Results: [results/RESULTS.md](results/RESULTS.md). Project page: open [site/index.html](site/index.html).
 
+## Main result
+
+Claude Haiku 5.5 on 16 tasks with 3 hidden seeds each, one attempt per seed (48 episodes per row):
+
+| Harness | Solved | 95% interval |
+|---|---|---|
+| One program, no feedback | 12/48 (25%) | 15-38% |
+| + persistent kernel | 15/48 (31%) | 19-46% |
+| + skill library | 35/48 (73%) | 60-85% |
+| + tuned constants | 44/48 (92%) | 83-98% |
+| + verifier | 46/48 (96%) | 90-100% |
+| + rollback | 43/48 (90%) | 81-98% |
+| + failure memory (full) | 46/48 (96%) | 90-100% |
+
+The skill library and the tuned constants give clear gains. The verifier, rollback and memory do not add a gain I can prove here: tuned skills already solve every tier 1 to 3 task, so only the 12 tier 4 episodes per row can show a difference. The demo run shows what those parts do when an episode goes wrong, but it is one run.
+
 ## Run it
 
 ```bash
