@@ -1,4 +1,4 @@
-# Verifier-first robot use
+# SO-101 Sim Robot-Use
 
 ![A simulated robot arm stacks three bricks. The tower gets knocked, a check catches it, and the agent rewrites its own skill and finishes.](media/demo.gif)
 
