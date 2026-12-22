@@ -15,3 +15,5 @@
 - ACT on MPS bug (batched inference up to 29 deg off, found in another project): not affected, rua/learned.py uses the CPU with batch 1; guard and test added.
 - Still to do: VLM second-opinion study (rua/vlm.py, end-state jpgs in runs/hidden_haiku/), learned skill (full_policy on bowl).
 - The GitHub repo uses SHA-256 objects, so the local history was converted to match. The SHA-1 original is in runs/git-sha1-backup (not in git); there the freeze commit 6c0001c is dac8d12.
+- Dec 22: web/ builds the browser replay (blender/lite.py, web/build_data.py, then `npm run build` in web/). blender/farm.py renders 24 logged hidden-seed episodes at once (export: video/replay.py --seconds 0, blender/export_farm.py). runs/finish_video.sh renders it and recomposes the video.
+- The first VLM judge study used the photo-backdrop camera, whose painted table edge is in the wrong place, so its numbers are not valid (runs/judge_photo_backdrop.jsonl). It is repeated on clean studio stills.
