@@ -24,6 +24,7 @@ def grasp_yaw(objs, o):
 
 def pick(name, objs=None):
     """Grasp a brick from above and lift it. Remembers how it sits in the jaws."""
+    if held.get("name") == name and robot.state().holding: return Result(True, "", f"already holding {name}")
     objs = objs or look()
     if name not in objs: return Result(False, "NOT_VISIBLE", f"{name} is not visible; seen: {sorted(objs)}")
     o = objs[name]; yaw = grasp_yaw(objs, o); c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))

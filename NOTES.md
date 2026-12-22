@@ -1,0 +1,12 @@
+# Working notes (state of the build)
+
+- Frozen before any hidden seed was run: skills/library.py, tuned.json, memory.json, tasks.py, agent.py prompts. If any of them changes, rerun the hidden evaluation from scratch into a new file.
+- Dev finding: Opus 5.6 solved every multi-turn dev episode; only one-shot failed. Tiers 1-3 saturate, so tier 4 (deployment faults) was added before the hidden run. Haiku 5.5 separates the rungs.
+- Two unfair one-shot failures were found on dev (sandbox refused cmath/getattr) and fixed: refused programs may be resubmitted because nothing ran.
+- Tuning: scripted success on fresh tune-split seeds 77.5% -> 99.2% (120 rollouts each); the gain is mostly the `heavy` task.
+- Runs: `runs/hidden_haiku.jsonl` (7 rungs x 16 tasks x 3 seeds x 3 reps), `runs/hidden_opus.jsonl` (one_shot, kernel, full; smaller). The runner resumes and never replaces finished episodes.
+- Plan limit: Claude Pro, 5-hour window shared with other sessions, resets 01:20 EST on Dec 22. Infrastructure failures are not recorded as robot failures.
+- Mac is shared with other training sessions: at most 4-5 workers.
+- Learned skill: rua/learned.py (ACT, 50 real demos), harness variant full_policy. Tested 4/5 on demo placements.
+- Render: blender/export.py then blender/studio.py (about 6 s a frame at 720p, 48 spp).
+- Still to do: report.py (tables, CIs, figures), VLM second-opinion study, video, site/index.html, README, PROPOSAL.md. GitHub repo does not exist yet: do not push. Nothing public.

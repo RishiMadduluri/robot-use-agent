@@ -5,6 +5,6 @@ description = "A verifier-first robot-use agent for the SO-101 MuJoCo twin"
 requires-python = ">=3.12"
 dependencies = ["mujoco==4.2.0", "numpy", "scipy", "opencv-python-headless", "matplotlib", "pytest"]
 [project.optional-dependencies]
-learned = ["lerobot==0.7.2"]
+learned = ["lerobot @ git+https://github.com/huggingface/lerobot@8912ef53d00283fb39fcceeeda51c014ad547f6a"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]

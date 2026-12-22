@@ -29,6 +29,7 @@ def main():
     with ProcessPoolExecutor(a.workers, mp.get_context("spawn"), _init) as ex, out.open("a") as f:
         for fu in as_completed([ex.submit(job, j) for j in J]):
             r = fu.result(); n += 1
+            if "crash" in r and crash >= 12: print("too many infrastructure failures, stopping", flush=True); ex.shutdown(cancel_futures=True); break
             if "crash" in r: crash += 1; print("CRASH", r["harness"], r["task"], r["crash"], r["trace"][-400:], flush=True); continue             # infrastructure failure: not written, so a rerun retries it
             f.write(json.dumps(r, default=lambda x: x.item() if hasattr(x, "item") else str(x)) + "\n"); f.flush(); ok += r["success"]; cost += r["cost"]
             print(f"{n}/{len(J)} {r['harness']:9s} {r['task']:13s} s{r['seed']} r{r['rep']} {'PASS' if r['success'] else 'fail'} turns {r['turns']} ${r['cost']:.3f} robot {r['robot_s']}s wall {r['wall_s']}s {'' if r['success'] else [g[2] for g in r['grade'] if not g[1]]} {r['error'] or ''}", flush=True)

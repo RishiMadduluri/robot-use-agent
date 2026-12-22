@@ -5,6 +5,9 @@ Any object with .ask(text, images) -> str, .cost, .tokens and .close() can repla
 """
 import base64, json, os, subprocess, tempfile, threading, queue
 
+class LLMError(Exception):
+    """The model service failed (limit, timeout, crash). Never the agent's fault, so the episode is discarded and retried."""
+
 class ClaudeCLI:
     def __init__(self, system: str, model="claude-opus-5-6", effort="low", timeout=240):
         self.model, self.timeout, self.cost, self.tokens = model, timeout, 0., dict(input=0, cached=0, output=0); self.dir = tempfile.TemporaryDirectory()
@@ -18,14 +21,15 @@ class ClaudeCLI:
         self.p.stdin.write(json.dumps(dict(type="user", message=dict(role="user", content=body))) + "\n"); self.p.stdin.flush(); out = []
         while True:
             try: l = self.q.get(timeout=self.timeout)
-            except queue.Empty: raise RuntimeError("the model did not answer in time") from None
-            if l is None: raise RuntimeError("the model process ended")
+            except queue.Empty: raise LLMError("the model did not answer in time") from None
+            if l is None: raise LLMError("the model process ended")
             try: o = json.loads(l)
             except json.JSONDecodeError: continue
             if o.get("type") == "assistant": out += [c["text"] for c in o["message"]["content"] if c["type"] == "text"]
             if o.get("type") == "result":
                 u = o.get("usage", {}); self.cost = o.get("total_cost_usd", self.cost); self.tokens["input"] += u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0); self.tokens["cached"] += u.get("cache_read_input_tokens", 0); self.tokens["output"] += u.get("output_tokens", 0)
-                if o.get("is_error"): raise RuntimeError(f"model error: {str(o.get('result'))[:300]}")
+                if o.get("is_error"): raise LLMError(f"model error: {str(o.get('result'))[:300]}")
+                if not u.get("output_tokens"): raise LLMError(f"empty answer: {str(o.get('result'))[:200]}")
                 return "\n".join(out) or str(o.get("result", ""))
     def close(self):
         try: self.p.stdin.close(); self.p.wait(5)

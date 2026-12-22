@@ -75,7 +75,7 @@ class SO101:
     table_z = tw.TABLE
     brick = tw.BRICK
     def __init__(self):
-        self.m = _build(); self.d = mujoco.MjData(self.m); self.nom = _build(); self.kd = mujoco.MjData(self.nom); self.ffd = mujoco.MjData(self.nom); self.ffb = np.zeros(self.nom.nv); self.kg = self.nom.body("gripper").id
+        self.m = _build(); self.d = mujoco.MjData(self.m); self.nom = _build(); self.kd = mujoco.MjData(self.nom); self.ffd = mujoco.MjData(self.nom); self.vd = mujoco.MjData(self.m); self.ffb = np.zeros(self.nom.nv); self.kg = self.nom.body("gripper").id
         self.lo, self.hi = self.nom.jnt_range[:5, 0].copy() + .02, self.nom.jnt_range[:5, 1].copy() - .02
         self.home = tw.to_sim(np.r_[HOME, 0])[:5]; self.ang, self.gap = _gap_table(self.nom, self.kd); self.r = {}; self.trace = None
         self.base = {k: getattr(self.m, k).copy() for k in ("geom_friction", "body_mass", "body_inertia", "actuator_gainprm", "actuator_biasprm", "actuator_forcerange")}
@@ -156,6 +156,15 @@ class SO101:
         return rgb, dep, dict(f=f, cx=319.5, cy=239.5, R=R.reshape(3, 3), t=c.pos + np.r_[self.scene.physics.cam_bias, 0])
     def render(self, camera="front", size=(480, 640)):
         r = self._renderer(size); r.update_scene(self.d, camera, self._opt((1, 2, 5) if camera == "wrist_cam" else (0, 1, 2))); return r.render().copy()
+    # ---------------------------------------------------------------- the learned policy's own interface (LeRobot units, real camera look)
+    def policy_obs(self, hist, lag=3):
+        """State and both images as the ACT policy saw them on the real arm. `hist` is a list of past qpos."""
+        import cv2
+        v = self.vd; v.qpos[:] = hist[-1 - min(lag, len(hist) - 1)]; v.mocap_pos[:] = self.d.mocap_pos; mujoco.mj_forward(self.m, v); out = []
+        for cam, g, scale, gam in (("front", (0, 1, 2), .93, 1.03), ("wrist_cam", (1, 2, 5), 1., 1.25)):
+            r = self._renderer((480, 640)); r.update_scene(v, cam, self._opt(g)); x = np.clip(r.render().astype(np.float32) * scale / 255, 0, 1) ** gam; x = cv2.GaussianBlur(x, (0, 0), .7) * 255; out.append(np.clip(x + self.rng.normal(0, 1.5, x.shape), 0, 255).astype(np.uint8))
+        return tw.to_real(self.d.qpos[:6]).astype(np.float32), out[0], out[1]
+    def policy_action(self, a): q = tw.to_sim(a); return q[:5], float(np.interp(q[5], self.ang, self.gap))
     # ---------------------------------------------------------------- state
     def save(self): s = np.empty(mujoco.mj_stateSize(self.m, SIG)); mujoco.mj_getState(self.m, self.d, s, SIG); return s, [x.copy() for x in self.queue], list(self.fired)
     def load(self, st): mujoco.mj_setState(self.m, self.d, st[0], SIG); mujoco.mj_forward(self.m, self.d); self.queue = [x.copy() for x in st[1]]; self.fired = list(st[2])

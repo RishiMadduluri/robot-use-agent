@@ -1,0 +1,42 @@
+[
+ {
+  "code": "GRASP_EMPTY",
+  "remedy": "If the detail says the brick was seen well above the table near the stowed arm, it was already in the jaws: put_on, put_at, put_on_pad and drop_in_bowl do their own pick, so a separate pick() first makes them drop it. Look again or roll back, then call the combined skill once with empty jaws, or use pick() followed by place()."
+ },
+ {
+  "code": "GRASP_EMPTY",
+  "remedy": "If the brick is still on the table where it was seen, do not repeat the same grasp: compare the camera position with check(\"at(...)\") for an offset, and try another jaw yaw. In a manual grasp, open to about 0.055, offset the tool point 4 mm toward the fixed jaw, then close to about 0.010, well below brick width, because stopping at brick width or wider never grips."
+ },
+ {
+  "code": "DROPPED",
+  "remedy": "The brick left the jaws before release, through a weak or off-centre grasp, a collision on the way, or a second pick of a brick already held. Stow, look() for its new position, then re-pick from there or roll back, and confirm robot.state().holding before carrying it."
+ },
+ {
+  "code": "NOT_VISIBLE",
+  "remedy": "The arm, a held brick or a stacked brick may be hiding the object, or it may not be in the scene. Call robot.stow() and look() again, and if it is still missing, list what is visible and check under or behind other bricks before planning a move that depends on it."
+ },
+ {
+  "code": "BLOCKED",
+  "remedy": "The arm or jaws hit something, often a neighbouring brick at the chosen jaw angle. Move to a clear spot, test the other 90-degree jaw yaws with a hover move above the brick, then force one that gets there with room to close by overriding grasp_yaw for that pick."
+ },
+ {
+  "code": "BLOCKED",
+  "remedy": "A blocked move may have knocked other bricks and may leave one in the jaws, so check robot.state().holding and look again before continuing. If a brick is held and the target has been disturbed, set it down in a clear spot, rebuild the lower layers first, then pick it up again."
+ },
+ {
+  "code": "UNREACHABLE",
+  "remedy": "The target is outside the workspace or too high, often because it was computed from a wrong or stale position, such as a brick seen in the raised gripper. Check robot.state() and observe again, then recompute the target from fresh positions and keep moves low and within comfortable reach."
+ },
+ {
+  "code": "CHECK_FAILED",
+  "remedy": "A skill's ok only means its motions ran, so read the measured offset in the check detail and look again to find what moved. Roll back to the last verified save, fix the cause, such as a duplicate pick or a bumped base, and change the approach instead of repeating it."
+ },
+ {
+  "code": "CHECK_FAILED",
+  "remedy": "If placements miss or bricks read at an unexpected table height, the camera may be shifted: compare observed positions with check(\"at(...)\") on bricks that have not been touched. If the error is the same for each brick, redefine look() to add that correction, and use the corrected positions for both picking and placing."
+ },
+ {
+  "code": "GOAL_UNMET",
+  "remedy": "done() was refused because a declared goal is still false, and calling it again changes nothing. Read which check fails and by how much, stow and look, then redo that step from the last good save, and call done() only after every declared check passes."
+ }
+]
