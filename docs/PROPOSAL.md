@@ -1,6 +1,6 @@
 # Draft for the Robotics First Exam, Moonlake track
 
-The form was not open when I wrote this, so fields and length limits are unknown. Numbers come from results/RESULTS.md.
+The form was not open when I wrote this, so fields and length limits are unknown. Numbers come from docs/RESULTS.md.
 
 ## One line
 

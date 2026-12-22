@@ -2,7 +2,7 @@
 
 A language model drives a simulated SO-101 arm by writing code against a small robot API. After each step a program measures the world, and only a passing check counts as progress. When a check fails, the agent can roll back to a verified state, rewrite a skill and try again.
 
-Everything here is simulation (MuJoCo). Results: [results/RESULTS.md](results/RESULTS.md). Project page: open [site/index.html](site/index.html).
+Everything here is simulation (MuJoCo). Results: [docs/RESULTS.md](docs/RESULTS.md). Project page: download [site/index.html](site/index.html) and open it. It is one file with the video and the 3D replay inside. Video alone: [site/media/demo.mp4](site/media/demo.mp4).
 
 ## Main result
 
@@ -86,7 +86,7 @@ The agent talks to the model through the Claude Code CLI, so `claude` has to be 
 | Vision model as second opinion | `rua/vlm.py` |
 | Runner, statistics, report | `rua/run.py`, `rua/stats.py`, `rua/report.py` |
 | Video: Blender renders, overlays, model-free replays | `blender/`, `video/` |
-| Project page, with a 3D replay of the demo run (three.js) | `site/`, `web/` |
+| Project page, with a 3D replay of the demo run (three.js) | `site/page.html` and `site/build.py` make `site/index.html`; `web/` |
 
 ## How the evaluation works
 

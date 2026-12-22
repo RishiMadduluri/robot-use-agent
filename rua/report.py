@@ -1,4 +1,4 @@
-"""Episode logs -> results/summary.json and results/RESULTS.md.  python -m rua.report runs/hidden_haiku.jsonl runs/hidden_opus.jsonl"""
+"""Episode logs -> results/summary.json and docs/RESULTS.md.  python -m rua.report runs/hidden_haiku.jsonl runs/hidden_opus.jsonl"""
 import json, sys
 from collections import defaultdict
 from pathlib import Path
@@ -34,5 +34,5 @@ def main():
         for h, s in S.items(): md.append(f"| {h} | {s['solved']}/{s['episodes']} | {100*s['pass_at_1']:.0f}% | {f(s['pass_at_1_ci'])} | " + (f"{100*s['pass^3']:.0f}% | {f(s['pass^3_ci'])}" if "pass^3" in s else "- | -") + f" | {'-' if s['cost_per_solved'] is None else '$%.4f' % s['cost_per_solved']} | {s['turns']:.1f} | {s['false_done']}/{s['claimed']} |")
         md += ["\nPaired change between rungs (same cells):\n", "| From | To | Change in pass@1 | 95% CI |", "|---|---|---|---|"] + [f"| {t['frm']} | {t['to']} | {100*t['diff']:+.0f} points | {100*t['ci'][0]:+.0f} to {100*t['ci'][1]:+.0f} |" for t in steps]
         md += ["\nBy tier:\n", "| Harness | " + " | ".join(f"Tier {t}" for t in (1, 2, 3, 4)) + " |", "|---|---|---|---|---|"] + [f"| {h} | " + " | ".join(f"{s['tiers'][t]['solved']}/{s['tiers'][t]['n']}" if t in s["tiers"] else "-" for t in (1, 2, 3, 4)) + " |" for h, s in S.items()]
-    Path("results").mkdir(exist_ok=True); Path("results/summary.json").write_text(json.dumps(out, indent=1, default=lambda x: x.item() if hasattr(x, "item") else list(x))); Path("results/RESULTS.md").write_text("\n".join(md) + "\n"); print("\n".join(md))
+    Path("results").mkdir(exist_ok=True); Path("docs").mkdir(exist_ok=True); Path("results/summary.json").write_text(json.dumps(out, indent=1, default=lambda x: x.item() if hasattr(x, "item") else list(x))); Path("docs/RESULTS.md").write_text("\n".join(md) + "\n"); print("\n".join(md))
 if __name__ == "__main__": main()

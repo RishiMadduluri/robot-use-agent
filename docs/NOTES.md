@@ -22,3 +22,5 @@
 Finished: Haiku (1,008 episodes) and Opus (144) evaluations, final report, page, README, PROPOSAL.md, third video cut (58 s). Nothing is running.
 Perfect rows now use a Wilson interval over cells (rua/stats.py).
 Open: the user checks the RFE portal (application due Dec 22; form, limits and closing time not seen by Claude) and decides whether anything becomes public.
+
+- Dec 22, midday: Markdown files moved to docs/ (README.md stays at the root). site/index.html is now built: edit site/page.html, then run site/build.py. Reason: with side files, the videos and replay did not load when the page was opened alone or in the Claude preview pane.
