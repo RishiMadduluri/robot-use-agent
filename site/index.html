@@ -27,6 +27,7 @@ pre{background:var(--code);color:#e8eaee;border-radius:16px;padding:22px 24px;ov
 .events{list-style:none;margin:0;padding:0;height:178px;overflow:auto;flex:none;font-size:14px;line-height:1.4}.events li{padding:6px 0 6px 24px;position:relative;border-top:1px solid var(--line)}.events li::before{position:absolute;left:2px}.events b{font:600 13.5px ui-monospace,SFMono-Regular,Menlo,monospace;display:block}.events span{color:var(--mut)}.events .act::before{content:"→";color:var(--hot);font-weight:800}
 .deck{grid-column:1/-1;display:flex;gap:16px;align-items:center;padding:32px 20px 30px;border-top:1px solid var(--line)}.deck button{font:inherit;font-size:15px;cursor:pointer}.play,.speed button{border:1px solid var(--line);background:none;border-radius:99px;padding:7px 14px;color:var(--ink)}.play{background:var(--ink);color:#fff;min-width:84px}.speed{display:flex;gap:6px}.speed [aria-pressed=true]{background:var(--ink);color:#fff}
 .track{position:relative;flex:1;min-width:0}.track input{width:100%;margin:0;accent-color:var(--hot);display:block;height:24px}.marks{position:absolute;inset:0 8px;pointer-events:none}.deck .mark{position:absolute;bottom:22px;transform:translateX(-50%);border:0;background:none;font-size:12.5px;padding:2px 4px;pointer-events:auto;white-space:nowrap;color:var(--mut)}.mark::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:7px;background:currentColor}.mark.bad{color:var(--bad)}.mark.good{color:var(--good)}.deck .mark.good{bottom:auto;top:20px}.mark.good::after{top:auto;bottom:100%}.clock{font-size:14px;color:var(--mut);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.tri b{display:block;font-size:clamp(38px,5.4vw,60px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.tri span{display:block;color:var(--mut);font-size:15.5px;line-height:1.45;margin-top:6px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}.two h3{font-size:16px;margin:0 0 10px;font-weight:650}
 .chart{background:var(--card);border-radius:20px;padding:26px 26px 18px;margin-top:30px;position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
 .bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:14px;font-size:15px}.bar button{font:inherit;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}.bar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -37,7 +38,7 @@ pre{background:var(--code);color:#e8eaee;border-radius:16px;padding:22px 24px;ov
 details summary{cursor:pointer;font-size:15px;color:var(--mut);margin-top:14px}
 .clips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}.clips figure{margin:0}.clips video{border-radius:12px;aspect-ratio:4/3}.clips figcaption{font-size:13.5px;color:var(--mut);margin-top:5px;display:flex;gap:6px}
 .limits li{margin:0 0 12px;max-width:44em}footer{color:var(--mut);font-size:15px;padding:80px 0 60px}
-@media(max-width:760px){header{padding-top:52px}section{padding-top:64px}.beats li{grid-template-columns:minmax(0,1fr);gap:8px}.two{grid-template-columns:minmax(0,1fr)}pre{font-size:13px;padding:18px 16px}.clips{grid-template-columns:1fr 1fr}.rp{grid-template-columns:minmax(0,1fr)}.stage{height:380px}.think{height:auto;order:2}.deck{order:1}.think pre{max-height:220px}.deck{flex-wrap:wrap}.track{order:-1;flex:1 0 100%}.deck .mark{font-size:11px}.film{padding:0 12px}.film video{border-radius:12px}.chart{padding:18px 14px 12px}}
+@media(max-width:760px){header{padding-top:52px}section{padding-top:64px}.beats li{grid-template-columns:minmax(0,1fr);gap:8px}.two{grid-template-columns:minmax(0,1fr)}pre{font-size:13px;padding:18px 16px}.clips{grid-template-columns:1fr 1fr}.rp{grid-template-columns:minmax(0,1fr)}.stage{height:380px}.think{height:auto;order:2}.tri{grid-template-columns:minmax(0,1fr)}.deck{order:1}.think pre{max-height:220px}.deck{flex-wrap:wrap}.track{order:-1;flex:1 0 100%}.deck .mark{font-size:11px}.film{padding:0 12px}.film video{border-radius:12px}.chart{padding:18px 14px 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -101,6 +102,12 @@ details summary{cursor:pointer;font-size:15px;color:var(--mut);margin-top:14px}
 <div class="chart"><div class="bar" id="bar"></div><div id="plot"></div><div id="tip" role="status"></div>
 <details><summary>Show the numbers</summary><div class="wide" id="table"></div></details></div>
 <p class="cap" id="ladderCap"></p>
+</section>
+<section>
+<h2>A check makes a learned skill safe to use</h2>
+<p>One skill is a neural policy I trained on 50 demonstrations on the real arm. It puts the green brick in the bowl. I ran it from 45 brick positions taken from those demonstrations, with hidden physics. If the check failed, the scripted skill tried next.</p>
+<div class="chart"><div class="tri"><div><b>35/45</b><span>learned policy alone</span></div><div><b>45/45</b><span>learned policy, then a check, then the scripted skill if needed</span></div><div><b>44/45</b><span>scripted skill alone</span></div></div></div>
+<p class="cap">95% intervals: 64 to 87%, 92 to 100% and 88 to 100%. With nominal physics the counts are 37, 45 and 45. No language model is involved. The scripted skill does as well by itself on this task, so the gain here is reliability for the learned one.</p>
 </section>
 <section>
 <h2>Runs on hidden seeds</h2>

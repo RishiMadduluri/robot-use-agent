@@ -14,6 +14,8 @@ I built a working version on a MuJoCo twin of my SO-101 arm, with 16 tasks in 4 
 
 On hidden seeds, Claude Haiku 5.5 solved 12 of 48 episodes with a single program and 46 of 48 with the full harness. Most of that gain came from the skill library and tuned constants. My suite is too easy to prove what the verifier and rollback add on top, and a harder benchmark is where I want to test them.
 
+The verifier shows its value most clearly on a skill that fails sometimes. My learned policy, trained on 50 real demonstrations, succeeds in 35 of 45 trials under hidden physics. With a check and a scripted fallback, it succeeds in all 45.
+
 ## What I would do at the event
 
 1. Put Moonlake's simulator behind my adapter and get the first checks running.

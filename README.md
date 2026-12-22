@@ -20,6 +20,18 @@ Claude Haiku 5.5 on 16 tasks with 3 hidden seeds each, one attempt per seed (48 
 
 The skill library and the tuned constants give clear gains. The verifier, rollback and memory do not add a gain I can prove here: tuned skills already solve every tier 1 to 3 task, so only the 12 tier 4 episodes per row can show a difference. The demo run shows what those parts do when an episode goes wrong, but it is one run.
 
+## A check makes the learned skill dependable
+
+`python -m rua.compare_learned` puts the green brick in the bowl from the 45 brick positions of the real demos. It uses no language model.
+
+| Skill | Nominal physics | Hidden physics |
+|---|---|---|
+| Learned policy (ACT) alone | 37/45 | 35/45 (64-87%) |
+| Learned policy, check, scripted skill if the check fails | 45/45 | 45/45 (92-100%) |
+| Scripted skill alone | 45/45 | 44/45 (88-100%) |
+
+The scripted skill is as good on its own here. The check matters when a skill is less reliable, and it reads simulator state.
+
 ## Run it
 
 ```bash
