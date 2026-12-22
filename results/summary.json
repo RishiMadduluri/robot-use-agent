@@ -1,0 +1,872 @@
+{
+ "claude-haiku-5-5": {
+  "arms": {
+   "one_shot": {
+    "episodes": 5,
+    "solved": 4,
+    "cells": 5,
+    "reps": 1,
+    "pass_at_1": 0.8,
+    "pass_at_1_ci": [
+     0.4,
+     1.0
+    ],
+    "cost_total": 0.0093238,
+    "cost_per_solved": 0.00233095,
+    "cost_per_solved_ci": [
+     0.00184058,
+     0.00417635
+    ],
+    "turns": 1.0,
+    "robot_s": 23.119999999999997,
+    "tripwire": 0,
+    "false_done": 1,
+    "claimed": 5,
+    "rollbacks": 0,
+    "tiers": {
+     "1": {
+      "solved": 2,
+      "n": 3,
+      "ci": [
+       0.0,
+       1.0
+      ]
+     },
+     "2": {
+      "solved": 2,
+      "n": 2,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "pass^1": 0.8,
+    "pass^1_ci": [
+     0.4,
+     1.0
+    ],
+    "tasks": {
+     "lift": [
+      0,
+      1
+     ],
+     "bowl": [
+      1,
+      1
+     ],
+     "pad": [
+      1,
+      1
+     ],
+     "stack": [
+      1,
+      1
+     ],
+     "sort": [
+      1,
+      1
+     ],
+     "crowded": [
+      0,
+      0
+     ],
+     "row": [
+      0,
+      0
+     ],
+     "tower": [
+      0,
+      0
+     ],
+     "buried": [
+      0,
+      0
+     ],
+     "swap": [
+      0,
+      0
+     ],
+     "moving_stack": [
+      0,
+      0
+     ],
+     "inspect_sort": [
+      0,
+      0
+     ],
+     "shifted_camera": [
+      0,
+      0
+     ],
+     "precise": [
+      0,
+      0
+     ],
+     "knocked_tower": [
+      0,
+      0
+     ],
+     "heavy": [
+      0,
+      0
+     ]
+    }
+   },
+   "kernel": {
+    "episodes": 5,
+    "solved": 4,
+    "cells": 5,
+    "reps": 1,
+    "pass_at_1": 0.8,
+    "pass_at_1_ci": [
+     0.4,
+     1.0
+    ],
+    "cost_total": 0.01498227,
+    "cost_per_solved": 0.0037455675,
+    "cost_per_solved_ci": [
+     0.002285084,
+     0.009090275
+    ],
+    "turns": 7.4,
+    "robot_s": 26.139999999999997,
+    "tripwire": 0,
+    "false_done": 0,
+    "claimed": 4,
+    "rollbacks": 0,
+    "tiers": {
+     "1": {
+      "solved": 2,
+      "n": 3,
+      "ci": [
+       0.0,
+       1.0
+      ]
+     },
+     "2": {
+      "solved": 2,
+      "n": 2,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "pass^1": 0.8,
+    "pass^1_ci": [
+     0.4,
+     1.0
+    ],
+    "tasks": {
+     "lift": [
+      1,
+      1
+     ],
+     "bowl": [
+      1,
+      1
+     ],
+     "pad": [
+      0,
+      1
+     ],
+     "stack": [
+      1,
+      1
+     ],
+     "sort": [
+      1,
+      1
+     ],
+     "crowded": [
+      0,
+      0
+     ],
+     "row": [
+      0,
+      0
+     ],
+     "tower": [
+      0,
+      0
+     ],
+     "buried": [
+      0,
+      0
+     ],
+     "swap": [
+      0,
+      0
+     ],
+     "moving_stack": [
+      0,
+      0
+     ],
+     "inspect_sort": [
+      0,
+      0
+     ],
+     "shifted_camera": [
+      0,
+      0
+     ],
+     "precise": [
+      0,
+      0
+     ],
+     "knocked_tower": [
+      0,
+      0
+     ],
+     "heavy": [
+      0,
+      0
+     ]
+    }
+   },
+   "skills": {
+    "episodes": 5,
+    "solved": 4,
+    "cells": 5,
+    "reps": 1,
+    "pass_at_1": 0.8,
+    "pass_at_1_ci": [
+     0.4,
+     1.0
+    ],
+    "cost_total": 0.007125640000000001,
+    "cost_per_solved": 0.0017814100000000002,
+    "cost_per_solved_ci": [
+     0.00084247,
+     0.005619820000000001
+    ],
+    "turns": 6.0,
+    "robot_s": 27.3,
+    "tripwire": 0,
+    "false_done": 0,
+    "claimed": 4,
+    "rollbacks": 0,
+    "tiers": {
+     "1": {
+      "solved": 2,
+      "n": 3,
+      "ci": [
+       0.0,
+       1.0
+      ]
+     },
+     "2": {
+      "solved": 2,
+      "n": 2,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "pass^1": 0.8,
+    "pass^1_ci": [
+     0.4,
+     1.0
+    ],
+    "tasks": {
+     "lift": [
+      1,
+      1
+     ],
+     "bowl": [
+      1,
+      1
+     ],
+     "pad": [
+      0,
+      1
+     ],
+     "stack": [
+      1,
+      1
+     ],
+     "sort": [
+      1,
+      1
+     ],
+     "crowded": [
+      0,
+      0
+     ],
+     "row": [
+      0,
+      0
+     ],
+     "tower": [
+      0,
+      0
+     ],
+     "buried": [
+      0,
+      0
+     ],
+     "swap": [
+      0,
+      0
+     ],
+     "moving_stack": [
+      0,
+      0
+     ],
+     "inspect_sort": [
+      0,
+      0
+     ],
+     "shifted_camera": [
+      0,
+      0
+     ],
+     "precise": [
+      0,
+      0
+     ],
+     "knocked_tower": [
+      0,
+      0
+     ],
+     "heavy": [
+      0,
+      0
+     ]
+    }
+   },
+   "tuned": {
+    "episodes": 5,
+    "solved": 5,
+    "cells": 5,
+    "reps": 1,
+    "pass_at_1": 1.0,
+    "pass_at_1_ci": [
+     1.0,
+     1.0
+    ],
+    "cost_total": 0.00464695,
+    "cost_per_solved": 0.0009293900000000001,
+    "cost_per_solved_ci": [
+     0.0006694419999999999,
+     0.001259892
+    ],
+    "turns": 4.6,
+    "robot_s": 19.6,
+    "tripwire": 0,
+    "false_done": 0,
+    "claimed": 5,
+    "rollbacks": 0,
+    "tiers": {
+     "1": {
+      "solved": 3,
+      "n": 3,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "2": {
+      "solved": 2,
+      "n": 2,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "pass^1": 1.0,
+    "pass^1_ci": [
+     1.0,
+     1.0
+    ],
+    "tasks": {
+     "lift": [
+      1,
+      1
+     ],
+     "bowl": [
+      1,
+      1
+     ],
+     "pad": [
+      1,
+      1
+     ],
+     "stack": [
+      1,
+      1
+     ],
+     "sort": [
+      1,
+      1
+     ],
+     "crowded": [
+      0,
+      0
+     ],
+     "row": [
+      0,
+      0
+     ],
+     "tower": [
+      0,
+      0
+     ],
+     "buried": [
+      0,
+      0
+     ],
+     "swap": [
+      0,
+      0
+     ],
+     "moving_stack": [
+      0,
+      0
+     ],
+     "inspect_sort": [
+      0,
+      0
+     ],
+     "shifted_camera": [
+      0,
+      0
+     ],
+     "precise": [
+      0,
+      0
+     ],
+     "knocked_tower": [
+      0,
+      0
+     ],
+     "heavy": [
+      0,
+      0
+     ]
+    }
+   },
+   "verifier": {
+    "episodes": 5,
+    "solved": 5,
+    "cells": 5,
+    "reps": 1,
+    "pass_at_1": 1.0,
+    "pass_at_1_ci": [
+     1.0,
+     1.0
+    ],
+    "cost_total": 0.00299799,
+    "cost_per_solved": 0.000599598,
+    "cost_per_solved_ci": [
+     0.000499714,
+     0.000699748
+    ],
+    "turns": 3.4,
+    "robot_s": 16.580000000000002,
+    "tripwire": 0,
+    "false_done": 0,
+    "claimed": 5,
+    "rollbacks": 0,
+    "tiers": {
+     "1": {
+      "solved": 3,
+      "n": 3,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "2": {
+      "solved": 2,
+      "n": 2,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "pass^1": 1.0,
+    "pass^1_ci": [
+     1.0,
+     1.0
+    ],
+    "tasks": {
+     "lift": [
+      1,
+      1
+     ],
+     "bowl": [
+      1,
+      1
+     ],
+     "pad": [
+      1,
+      1
+     ],
+     "stack": [
+      1,
+      1
+     ],
+     "sort": [
+      1,
+      1
+     ],
+     "crowded": [
+      0,
+      0
+     ],
+     "row": [
+      0,
+      0
+     ],
+     "tower": [
+      0,
+      0
+     ],
+     "buried": [
+      0,
+      0
+     ],
+     "swap": [
+      0,
+      0
+     ],
+     "moving_stack": [
+      0,
+      0
+     ],
+     "inspect_sort": [
+      0,
+      0
+     ],
+     "shifted_camera": [
+      0,
+      0
+     ],
+     "precise": [
+      0,
+      0
+     ],
+     "knocked_tower": [
+      0,
+      0
+     ],
+     "heavy": [
+      0,
+      0
+     ]
+    }
+   },
+   "rollback": {
+    "episodes": 5,
+    "solved": 5,
+    "cells": 5,
+    "reps": 1,
+    "pass_at_1": 1.0,
+    "pass_at_1_ci": [
+     1.0,
+     1.0
+    ],
+    "cost_total": 0.0030502700000000003,
+    "cost_per_solved": 0.0006100540000000001,
+    "cost_per_solved_ci": [
+     0.0004910520000000001,
+     0.00073579
+    ],
+    "turns": 3.4,
+    "robot_s": 16.98,
+    "tripwire": 0,
+    "false_done": 0,
+    "claimed": 5,
+    "rollbacks": 0,
+    "tiers": {
+     "1": {
+      "solved": 3,
+      "n": 3,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "2": {
+      "solved": 2,
+      "n": 2,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "pass^1": 1.0,
+    "pass^1_ci": [
+     1.0,
+     1.0
+    ],
+    "tasks": {
+     "lift": [
+      1,
+      1
+     ],
+     "bowl": [
+      1,
+      1
+     ],
+     "pad": [
+      1,
+      1
+     ],
+     "stack": [
+      1,
+      1
+     ],
+     "sort": [
+      1,
+      1
+     ],
+     "crowded": [
+      0,
+      0
+     ],
+     "row": [
+      0,
+      0
+     ],
+     "tower": [
+      0,
+      0
+     ],
+     "buried": [
+      0,
+      0
+     ],
+     "swap": [
+      0,
+      0
+     ],
+     "moving_stack": [
+      0,
+      0
+     ],
+     "inspect_sort": [
+      0,
+      0
+     ],
+     "shifted_camera": [
+      0,
+      0
+     ],
+     "precise": [
+      0,
+      0
+     ],
+     "knocked_tower": [
+      0,
+      0
+     ],
+     "heavy": [
+      0,
+      0
+     ]
+    }
+   },
+   "full": {
+    "episodes": 5,
+    "solved": 5,
+    "cells": 5,
+    "reps": 1,
+    "pass_at_1": 1.0,
+    "pass_at_1_ci": [
+     1.0,
+     1.0
+    ],
+    "cost_total": 0.00316417,
+    "cost_per_solved": 0.000632834,
+    "cost_per_solved_ci": [
+     0.0005462141000000001,
+     0.000716786
+    ],
+    "turns": 3.6,
+    "robot_s": 15.2,
+    "tripwire": 0,
+    "false_done": 0,
+    "claimed": 5,
+    "rollbacks": 0,
+    "tiers": {
+     "1": {
+      "solved": 3,
+      "n": 3,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "2": {
+      "solved": 2,
+      "n": 2,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "pass^1": 1.0,
+    "pass^1_ci": [
+     1.0,
+     1.0
+    ],
+    "tasks": {
+     "lift": [
+      1,
+      1
+     ],
+     "bowl": [
+      1,
+      1
+     ],
+     "pad": [
+      1,
+      1
+     ],
+     "stack": [
+      1,
+      1
+     ],
+     "sort": [
+      1,
+      1
+     ],
+     "crowded": [
+      0,
+      0
+     ],
+     "row": [
+      0,
+      0
+     ],
+     "tower": [
+      0,
+      0
+     ],
+     "buried": [
+      0,
+      0
+     ],
+     "swap": [
+      0,
+      0
+     ],
+     "moving_stack": [
+      0,
+      0
+     ],
+     "inspect_sort": [
+      0,
+      0
+     ],
+     "shifted_camera": [
+      0,
+      0
+     ],
+     "precise": [
+      0,
+      0
+     ],
+     "knocked_tower": [
+      0,
+      0
+     ],
+     "heavy": [
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "steps": [
+   {
+    "frm": "one_shot",
+    "to": "kernel",
+    "diff": 0.0,
+    "ci": [
+     -0.6,
+     0.6
+    ],
+    "cells": 5
+   },
+   {
+    "frm": "kernel",
+    "to": "skills",
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "cells": 5
+   },
+   {
+    "frm": "skills",
+    "to": "tuned",
+    "diff": 0.2,
+    "ci": [
+     0.0,
+     0.6
+    ],
+    "cells": 5
+   },
+   {
+    "frm": "tuned",
+    "to": "verifier",
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "cells": 5
+   },
+   {
+    "frm": "verifier",
+    "to": "rollback",
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "cells": 5
+   },
+   {
+    "frm": "rollback",
+    "to": "full",
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "cells": 5
+   },
+   {
+    "frm": "one_shot",
+    "to": "full",
+    "diff": 0.2,
+    "ci": [
+     0.0,
+     0.6
+    ],
+    "cells": 5
+   },
+   {
+    "frm": "skills",
+    "to": "full",
+    "diff": 0.2,
+    "ci": [
+     0.0,
+     0.6
+    ],
+    "cells": 5
+   }
+  ]
+ }
+}
